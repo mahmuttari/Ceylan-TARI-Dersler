@@ -53,12 +53,12 @@ Leylekler içinde sayı yazan balonlar taşır; öğrenci oku geri çekip bırak
 şeritte yazan sayıyı taşıyan balonu vurur. Oyunun aslı "1'i Vur! Balon Avı"dır
 (`ceylan-tari/DERSLER-CeylanTARI` deposu); bu sürümde hedef sayı 1'den 20'ye ilerler.
 
-- Her sayı **3 kere** vurulunca ekranda geçiş uyarısı çıkar ("Aferin! 4'ü 3 kere
-  vurdun! 4 ➜ 5, şimdi 5'i vur!") ve sıradaki sayıya geçilir; uyarı sırasında ok atılmaz.
+- Sayılar sırayla vurulur: hedef sayı vurulunca ekranda kısa bir geçiş uyarısı çıkar
+  ("Aferin! 4'ü vurdun! 4 ➜ 5, şimdi 5'i vur!") ve sıradaki sayıya geçilir.
 - Geçişte uçan balonların sayıları yeni hedefe göre yenilenir. Diğer balonlar
   0–20 arasındadır ve çoğu hedef sayıya yakındır.
-- Yanlış balon vurulunca korna sesi gelir ve ❌ sayacı artar; vuruş sayısı düşmez.
-- 20 de üç kere vurulunca "Tebrikler" ekranı gelir. Giriş ekranındaki
+- Yanlış balon vurulunca korna sesi gelir ve ❌ sayacı artar; sıra değişmez.
+- 20 de vurulunca "Tebrikler" ekranı gelir. Giriş ekranındaki
   "Başlangıç sayısı" ile oyun istenen sayıdan başlatılabilir.
 
 ## Yayın

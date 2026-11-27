@@ -220,7 +220,7 @@ button{font:inherit;color:inherit}
 
   <section class="status">
     <div class="chip target">🎯 Vur: <strong id="targetNum">1</strong></div>
-    <div class="chip score">⭐ <span class="lbl">Vuruş:</span> <strong id="score">0</strong> / 3</div>
+    <div class="chip score">⭐ <span class="lbl">Sıra:</span> <strong id="score">1</strong> / 20</div>
     <div class="chip progress-chip"><span class="progress-label">1 ➜ 20</span><div class="progress-track"><div class="progress-fill" id="progress"></div></div></div>
     <div class="chip good">✅ <strong id="good">0</strong></div>
     <div class="chip wrong">❌ <strong id="bad">0</strong></div>
@@ -253,7 +253,7 @@ button{font:inherit;color:inherit}
     <p><b>1/C Sınıf Öğretmeni Ceylan&nbsp;Tarı</b></p>
     <p>Leylekler balon taşıyor. Yukarıda yazan sayıyı taşıyan balonları vur!</p>
     <p>Oku <b>geri çek</b>, nişan al ve <b>bırak</b>. 🎯</p>
-    <p>Bir sayıyı <b>3 kere</b> vurunca sıradaki sayıya geçersin. <b>1</b>'den <b>20</b>'ye kadar git!</p>
+    <p>Sayıları <b>sırayla</b> vur: önce <b>1</b>, sonra <b>2</b>, sonra <b>3</b>… <b>20</b>'ye kadar git!</p>
     <p class="pick">Başlangıç sayısı: <button class="pick-btn" id="minusBtn" type="button" aria-label="Azalt">−</button><b id="startNum">1</b><button class="pick-btn" id="plusBtn" type="button" aria-label="Artır">+</button></p>
     <button class="start-btn" type="button">🚀 Oyunu Başlat</button>
     <p class="note">Başlat düğmesine dokunduğunda oyun sesleri de etkinleşir.</p>
@@ -281,7 +281,7 @@ button{font:inherit;color:inherit}
 <script>
 "use strict";
 /* ================= Ayarlar ================= */
-const LAST=20, HITS=3, LEVEL_MS=2800;      // son sayı, sayı başına isabet, geçiş uyarısının süresi
+const LAST=20, HITS=1, LEVEL_MS=1700;      // son sayı, sayı başına isabet, geçiş uyarısının süresi
 // belirtme eki: "3'ü vur", "6'yı vur"
 const EK=["0'ı","1'i","2'yi","3'ü","4'ü","5'i","6'yı","7'yi","8'i","9'u","10'u","11'i","12'yi","13'ü","14'ü","15'i","16'yı","17'yi","18'i","19'u","20'yi"];
 function defaultMsg(){return "🏹 Oku geri çek, nişan al, bırak! İçinde "+target+" yazan balonları vur.";}
@@ -409,8 +409,8 @@ function pop(s,b,d){
   s.popped=true;s.vy=-0.25*H;
   burst(b.x,b.y,s.col,d);playPop();
   if(s.num===target){
-    hits++;good++;floats.push({x:b.x,y:b.y,t:0,txt:hits+" / "+HITS,col:"#1f9d4c"});
-    setMessage("🎉 Harika! "+EK[target]+" vurdun! ("+hits+" / "+HITS+")");playSound("bird");
+    hits++;good++;floats.push({x:b.x,y:b.y,t:0,txt:"✓",col:"#1f9d4c"});
+    setMessage("🎉 Harika! "+EK[target]+" vurdun!");playSound("bird");
     updateHud();
     if(hits>=HITS){
       if(target>=LAST){finished=true;setTimeout(finish,800);}
@@ -422,11 +422,11 @@ function pop(s,b,d){
     updateHud();
   }
 }
-/* Bir sayı 3 kere vurulunca: ekranda geçiş uyarısı çıkar, sıradaki sayıya geçilir. */
+/* Sayı vurulunca: ekranda geçiş uyarısı çıkar, sıradaki sayıya geçilir. */
 function levelUp(){
   const old=target;
   transition=true;aim.active=false;aim.p=0;arrows=[];
-  document.getElementById("luText").textContent=EK[old]+" "+HITS+" kere vurdun!";
+  document.getElementById("luText").textContent=EK[old]+" vurdun!";
   document.getElementById("luOld").textContent=old;
   document.getElementById("luNew").textContent=old+1;
   document.getElementById("luNext").textContent="Şimdi "+EK[old+1]+" vur!";
@@ -708,7 +708,7 @@ function loop(t){
 }
 function startLoop(){if(rafId)return;lastT=0;rafId=requestAnimationFrame(loop);}
 function updateHud(){
-  targetEl.textContent=target;scoreEl.textContent=hits;goodEl.textContent=good;badEl.textContent=bad;
+  targetEl.textContent=target;scoreEl.textContent=target;goodEl.textContent=good;badEl.textContent=bad;
   const total=(LAST-startTarget+1)*HITS,done=(target-startTarget)*HITS+hits;
   progressEl.style.width=(Math.max(0,Math.min(total,done))/total*100)+"%";
 }
