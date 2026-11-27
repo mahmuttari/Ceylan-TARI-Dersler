@@ -9,6 +9,7 @@
 | 🔎 A Harfi Bulma Oyunu | A / a harfini bulma | [dersler/a-harfi-bulma-oyunu.html](dersler/a-harfi-bulma-oyunu.html) |
 | 🐠 N Harfi Akvaryumu | N / n harfini tanıma, büyük–küçük harf ayrımı | [n-harfi-akvaryum/index.html](n-harfi-akvaryum/index.html) |
 | 🎩 Sihirbazın Şapkası | Öğrenilen harflerle hece okuma, 1 ve 2 sayıları | [hece-sihirbaz/index.html](hece-sihirbaz/index.html) |
+| 🏹 Sayıyı Vur! Balon Avı | 1'den 20'ye kadar sayıları tanıma | [dersler/1i-vur-balon-avi.html](dersler/1i-vur-balon-avi.html) |
 
 Her ders tek bir HTML dosyasıdır; yazı tipi ve sesler dosyanın içine gömülüdür, internet olmadan da çalışır.
 Ana sayfa (`index.html`) tüm dersleri listeler.
@@ -45,6 +46,20 @@ düğmesine (ya da şapkaya) dokunur, yıldız kazanılır ve yeni kart çıkar.
 - Hece sayısı 10 / 20 / 30 seçilebilir; hedefe ulaşınca konfeti ve alkış.
 - Heceler A Harfi oyunundaki gömülü "OkulHarf" yazı tipiyle (dik temel harfler,
   tek katlı "a") gösterilir.
+
+### Sayıyı Vur! Balon Avı (1–20)
+
+Leylekler içinde sayı yazan balonlar taşır; öğrenci oku geri çekip bırakarak üst
+şeritte yazan sayıyı taşıyan balonu vurur. Oyunun aslı "1'i Vur! Balon Avı"dır
+(`ceylan-tari/DERSLER-CeylanTARI` deposu); bu sürümde hedef sayı 1'den 20'ye ilerler.
+
+- Her sayı **3 kere** vurulunca ekranda geçiş uyarısı çıkar ("Aferin! 4'ü 3 kere
+  vurdun! 4 ➜ 5, şimdi 5'i vur!") ve sıradaki sayıya geçilir; uyarı sırasında ok atılmaz.
+- Geçişte uçan balonların sayıları yeni hedefe göre yenilenir. Diğer balonlar
+  0–20 arasındadır ve çoğu hedef sayıya yakındır.
+- Yanlış balon vurulunca korna sesi gelir ve ❌ sayacı artar; vuruş sayısı düşmez.
+- 20 de üç kere vurulunca "Tebrikler" ekranı gelir. Giriş ekranındaki
+  "Başlangıç sayısı" ile oyun istenen sayıdan başlatılabilir.
 
 ## Yayın
 
