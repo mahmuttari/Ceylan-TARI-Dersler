@@ -57,6 +57,10 @@ Leylekler içinde sayı yazan balonlar taşır; öğrenci oku geri çekip bırak
   seslendirilir (ElevenLabs, "Deniz - Warm Turkish Storyteller" sesi, `eleven_v4_turbo`;
   kayıt dosyanın içine gömülüdür). Başlangıç sayısı değiştirilirse kart "5'ten 20'ye…" der, ses çalmaz.
 - Sayılar sırayla vurulur; hedef sayı vurulunca uyarı çıkmadan sıradaki sayıya geçilir.
+- Leylek (iki kanat karesi), balon, ok ve gündüz/gece arka planı ChatGPT hesabıyla Codex'in
+  görsel üretimiyle çizildi; WebP olarak dosyaya gömülüdür. Balonlar tek bir gri görselden
+  sekiz renge boyanır, sayılar kodla yazılır. Codex yay görselini üretmeyi reddettiği için
+  yay kod çizimi olarak kaldı. Görsel yüklenemezse eski kod çizimleri kullanılır.
 - Sayı değişince uçan balonların sayıları yeni hedefe göre yenilenir. Diğer balonlar
   0–20 arasındadır ve çoğu hedef sayıya yakındır.
 - Yanlış balon vurulunca korna sesi gelir ve ❌ sayacı artar; sıra değişmez.
