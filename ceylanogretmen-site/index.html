@@ -4438,7 +4438,12 @@ var Ses=(function(){
       try{ctx=new AC();ana=ctx.createGain();ana.connect(ctx.destination);}catch(e){ctx=null;}}
     return ctx;
   }
-  function kilitAc(){var c=baglam();if(c&&c.state!=="running"&&c.resume)c.resume().catch(function(){});}
+  var konusmaAcik=false;
+  function kilitAc(){
+    var c=baglam();if(c&&c.state!=="running"&&c.resume)c.resume().catch(function(){});
+    // iPhone/iPad: konuşma ilk kez bir dokunuşun içinde başlatılmalı; sessiz, boş bir söyleyişle açılır
+    if(!konusmaAcik&&window.speechSynthesis){konusmaAcik=true;try{var u=new SpeechSynthesisUtterance(" ");u.volume=0;u.lang="tr-TR";speechSynthesis.speak(u);speechSynthesis.getVoices();}catch(e){}}
+  }
   function ikili(b){var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;}
   function yukle(k){
     if(tampon[k])return Promise.resolve(tampon[k]);
@@ -4466,9 +4471,9 @@ var Ses=(function(){
     return new Promise(function(res){
       try{
         if(!window.speechSynthesis||!metin){res();return;}
-        var v=turkceSes();if(!v){res();return;}            // Türkçe ses yoksa yabancı sesle okutma
+        var v=turkceSes();                                 // liste geç gelebilir: yoksa dili belirtip cihaza bırak
         speechSynthesis.cancel();
-        var u=new SpeechSynthesisUtterance(metin);u.lang="tr-TR";u.voice=v;u.rate=.88;u.pitch=1.05;
+        var u=new SpeechSynthesisUtterance(metin);u.lang="tr-TR";if(v)u.voice=v;u.rate=.88;u.pitch=1.05;
         var bitti=false;function son(){if(!bitti){bitti=true;res();}}
         u.onend=son;u.onerror=son;speechSynthesis.speak(u);
         setTimeout(son,Math.max(2500,metin.length*140));
