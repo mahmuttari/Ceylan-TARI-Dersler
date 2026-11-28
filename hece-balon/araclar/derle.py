@@ -26,7 +26,8 @@ def main():
 
     icerik = json.loads((K / 'icerik.json').read_text(encoding='utf-8'))
     olcu = json.loads((K / 'gorsel' / 'olcu.json').read_text(encoding='utf-8'))
-    gorsel = {ad: 'data:image/webp;base64,' + b64(K / 'gorsel' / f'{ad}.webp') for ad in ('arka', 'kovboy', 'balon', 'ok')}
+    dosyalar = {'arka': 'arka', 'kovboy': 'kovboy', 'kovboyOn': 'kovboy-on', 'balon': 'balon', 'ok': 'ok'}
+    gorsel = {ad: 'data:image/webp;base64,' + b64(K / 'gorsel' / f'{dosya}.webp') for ad, dosya in dosyalar.items()}
 
     liste = json.loads((K / 'ses' / 'liste.json').read_text(encoding='utf-8'))
     # Yalnız konuşma tanıma doğrulamasından geçen kayıtlar gömülür; geçmeyen kelime kaydı yerine oyun yalnız cümleyi okur.
@@ -45,7 +46,7 @@ def main():
 
     veri = {
         'icerik': icerik, 'gorsel': gorsel,
-        'kovboy': {k: olcu[k] for k in ('fx', 'fy', 'hx', 'hy', 'w', 'h')},
+        'kovboy': {k: olcu[k] for k in ('fx', 'fy', 'hx', 'hy', 'w', 'h', 'onW', 'onH')},
         'balonGovde': olcu['balonGovde'], 'okOran': olcu['okOran'],
         'ses': ses, 'alkis': alkis, 'font': font,
     }

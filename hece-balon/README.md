@@ -6,8 +6,9 @@
 ## Nasıl oynanır
 
 - Gökyüzünden hece yazılı balonlar iner; uzaktayken küçük, yaklaştıkça büyür.
-- Ekranın önünde sırtı dönük bir kovboy çocuk durur. Ekrana dokunulan yere yayıyla ok atar; hedef sağdaysa
-  yumuşak bir dönüşle sağa döner.
+- Ekranın önünde bir kovboy çocuk durur. Ekrana dokunulunca arkasını döner ve dokunulan yere yayıyla ok
+  atar; hedef sağdaysa sağa, soldaysa sola nişan alır. Oku attıktan kısa süre sonra yavaşça bize dönüp el
+  sallar (oyun başında ve kelime tamamlanınca da bize dönüktür).
 - Üstte bir cümle vardır; bir kelimesi eksiktir ve hece kutucukları olarak görünür (ör. "Anne, [na][ne] al.").
   Çocuk eksik kelimenin **hecelerini sırayla** vurur. Doğru hece balondan uçup kutucuğa yerleşir.
 - Kelime tamamlanınca kelime, sonra bütün cümle seslendirilir; sıradaki cümleye geçilir.
@@ -22,7 +23,7 @@
 |---|---|
 | `kaynak/sablon.html` | Oyunun kodu (HTML + CSS + JS); veri `/*__VERI__*/` yerine gömülür |
 | `kaynak/icerik.json` | 2 bölüm × 12 cümle: cümle, eksik kelime, heceler, çeldirici heceler, zorluk; sesli yönergeler |
-| `kaynak/gorsel/` | Kovboy (arkadan, okçu duruşu), arka plan, balon (renklendirilmek üzere gri), ok; `olcu.json` el noktaları ve oranlar |
+| `kaynak/gorsel/` | Kovboy (arkadan okçu duruşu; önden el sallayan), arka plan, balon (renklendirilmek üzere gri), ok; `olcu.json` el noktaları ve oranlar |
 | `kaynak/ses/` | Seslendirmeler (`c_*` cümle, `k_*` kelime, `y_*` yönerge) ve `liste.json` (metin, duyulan, doğrulama) |
 | `araclar/denetle.py` | İçerik denetimi: harf kısıtı, heceleme, çeldiriciler, sıra |
 | `araclar/seslendir.py` | Evren ile seslendirme ve konuşma tanımayla doğrulama |
@@ -34,7 +35,7 @@
 - **İçerik ve öğretim kurgusu:** Fable (Claude) alt ajanı. Cümleler yalnız o bölümün harfleriyle yazıldı;
   her bölüm tek heceli kelimeyle açılır, açık heceli iki heceliler, kapalı heceliler (el-li, an-ten), en sonda
   üç heceliler gelir. Çeldiriciler tipik karışıklıkları hedefler (na/an, tel/tal, ı/i, o/u).
-- **Görseller:** ChatGPT hesabıyla Codex görsel üretimi (kovboy, arka plan; balon ve ok Balon Avı'ndan).
+- **Görseller:** ChatGPT hesabıyla Codex görsel üretimi (kovboy arkadan ve önden, arka plan; balon ve ok Balon Avı'ndan).
   Codex yay görseli üretmeyi reddettiği için yay ve kiriş kodla çizilir.
 - **Sesler:** Evren `voxcpm2` (kadın sesi "nova"); her kayıt Evren `qwen3-asr` ile yazıya dökülüp metinle
   karşılaştırıldı. Tek hece seslendirmesi güvenilir çıkmadığı için heceler okunmaz; doğru hece neşeli bir
