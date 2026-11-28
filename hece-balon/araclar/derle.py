@@ -26,7 +26,8 @@ def main():
 
     icerik = json.loads((K / 'icerik.json').read_text(encoding='utf-8'))
     olcu = json.loads((K / 'gorsel' / 'olcu.json').read_text(encoding='utf-8'))
-    dosyalar = {'arka': 'arka', 'kovboy': 'kovboy', 'kovboyOn': 'kovboy-on', 'balon': 'balon', 'ok': 'ok'}
+    dosyalar = {'arka': 'arka', 'balon': 'balon', 'ok': 'ok', 'okcuHazir': 'okcu-hazir', 'okcuGer1': 'okcu-ger1',
+                'okcuGer2': 'okcu-ger2', 'okcuBirak': 'okcu-birak', 'okcuOn': 'okcu-on'}
     gorsel = {ad: 'data:image/webp;base64,' + b64(K / 'gorsel' / f'{dosya}.webp') for ad, dosya in dosyalar.items()}
 
     liste = json.loads((K / 'ses' / 'liste.json').read_text(encoding='utf-8'))
@@ -49,7 +50,7 @@ def main():
 
     veri = {
         'icerik': icerik, 'gorsel': gorsel,
-        'kovboy': {k: olcu[k] for k in ('fx', 'fy', 'hx', 'hy', 'w', 'h', 'onW', 'onH')},
+        'okcu': olcu['okcu'],
         'balonGovde': olcu['balonGovde'], 'okOran': olcu['okOran'],
         'ses': ses, 'metin': metin, 'alkis': alkis, 'font': font,
     }

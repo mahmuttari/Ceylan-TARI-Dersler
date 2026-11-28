@@ -161,7 +161,7 @@ var AZ_HAREKET=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: re
 
 /* ---------- Görseller (ChatGPT / Codex görsel üretimi) ---------- */
 var IMG={},IMG_OK={};
-["arka","kovboy","kovboyOn","balon","ok"].forEach(function(k){
+["arka","okcuHazir","okcuGer1","okcuGer2","okcuBirak","okcuOn","balon","ok"].forEach(function(k){
   if(!V.gorsel||!V.gorsel[k])return;
   var im=new Image();im.onload=function(){IMG_OK[k]=true;if(k==="balon")boya();if(!calisiyor)ciz();};im.src=V.gorsel[k];IMG[k]=im;
 });
@@ -176,7 +176,8 @@ function boya(){
     x.globalAlpha=1;x.globalCompositeOperation="destination-in";x.drawImage(im,0,0);return k;
   });
 }
-var KOV=V.kovboy||{fx:.077,fy:.341,hx:.893,hy:.377,w:783,h:1519};
+// Okçu kareleri (Codex): ortak çerçeve W×H; her gerili karede vantuzun yeri (vx,vy) ve okun yatayla açısı (derece)
+var OKCU=V.okcu||{W:1011,H:1523,kareler:{hazir:{vx:.909,vy:.369,aci:4},ger1:{vx:.908,vy:.334,aci:17},ger2:{vx:.825,vy:.122,aci:50}}};
 var BALON_GOVDE=V.balonGovde||.88, OK_ORAN=V.okOran||.23;
 
 /* ---------- Ses motoru: ElevenLabs "Deniz" kayıtları (gömülü mp3); kaydı olmayan söz cihazın Türkçe sesiyle
@@ -290,7 +291,8 @@ var dogruSay=0,yanlisSay=0,calisiyor=false,kilit=false,bitti=false,uretBekle=0,r
 var nisan={x:0,y:0,aktif:false},yon=1,yonHedef=1,geriTepme=0,yayBos=0;
 // Dönüş: 0 = sırtı bize dönük (nişan alıyor), 1 = yüzü bize dönük. Ok atınca yavaşça bize döner, dokununca geri döner.
 var donus=1,donusHedef=1,donusBekle=0,bekleyenAtis=false;
-var DONUS_ON=1.1,DONUS_ARKA=.32,DONUS_GECIKME=.45;   // bize dönüş (yavaş), arkaya dönüş (hızlı), attıktan sonra bekleme (sn)
+var DONUS_ON=1.1,DONUS_ARKA=.32,DONUS_GECIKME=.6;
+var egim=0;                                   // gövdenin nişana göre hafif yatışı (radyan, yumuşak)   // bize dönüş (yavaş), arkaya dönüş (hızlı), attıktan sonra bekleme (sn)
 
 function harfYaz(s){return ayar.harf==="buyuk"?s.toLocaleUpperCase(TR):s;}
 function karistir(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -301,9 +303,11 @@ function bekle(ms){return new Promise(function(r){setTimeout(r,ms);});}
 function olcu(){
   var m=Math.min(W,H);
   var R=Math.max(36,Math.min(86,m*.12));            // yakındaki (alttaki) balonun yarıçapı
-  var kovH=Math.max(130,Math.min(H*.34,330));       // kovboy boyu
-  var yer=H-Math.max(8,H*.015);                     // kovboyun ayak çizgisi
-  return {m:m,R:R,kovH:kovH,kovW:kovH*KOV.w/KOV.h,yer:yer,kx:W/2,ust:ustSinir()};
+  var kovH=Math.max(130,Math.min(H*.38,W*.6,360));  // okçunun boyu
+  var kovW=kovH*OKCU.W/OKCU.H,yatis=W<500?10:18;     // en çok geriye yatış (derece)
+  var yer=H-Math.max(6,H*.012);                     // ayak çizgisi
+  var kx=Math.max(kovW*.42+kovH*Math.sin(yatis*Math.PI/180)+6,W*.12);   // sol alt köşe; geriye yatınca şapka ekranda kalsın
+  return {m:m,R:R,kovH:kovH,kovW:kovW,yer:yer,kx:kx,yatis:yatis,ust:ustSinir()};
 }
 function ustSinir(){var c=$("cumle");if(!c||c.hidden)return 24;var r=c.getBoundingClientRect(),s=stage.getBoundingClientRect();return Math.max(24,r.bottom-s.top+6);}
 function boyutla(){
@@ -313,22 +317,31 @@ function boyutla(){
   if(!calisiyor)ciz();
 }
 
-/* ---------- Kovboyun elleri (aynalanmaya ve dönüşe göre) ---------- */
+/* ---------- Okçu: kare seçimi, yatış, okun çıkış noktası ---------- */
 function yumusak(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
 function donusOlcek(){return Math.max(.05,Math.abs(Math.cos(yumusak(donus)*Math.PI)));}
-function eller(d){
-  var bob=Math.sin(zaman*2.2)*d.kovH*.006+geriTepme*d.kovH*.03;
-  var sx=donusOlcek(),zipla=Math.sin(donus*Math.PI)*d.kovH*.03;
-  var x0=d.kx-d.kovW/2,y0=d.yer-d.kovH+bob-zipla;
-  return {fx:d.kx+d.kovW*(KOV.fx-.5)*yon*sx,fy:y0+d.kovH*KOV.fy,hx:d.kx+d.kovW*(KOV.hx-.5)*yon*sx,hy:y0+d.kovH*KOV.hy,x0:x0,y0:y0,sx:sx};
+function nisanVar(){return nisan.aktif&&donus<.5&&!!oge&&!kilit;}
+// Görseldeki bir noktayı (oran) sahneye taşır: ayak ortası çevresinde yatış, dönüşte yatay daralma
+function sahneNoktasi(d,vx,vy,ac,sx){
+  var x=(vx-.5)*d.kovW*sx,y=-(1-vy)*d.kovH,c=Math.cos(ac),s=Math.sin(ac);
+  return {x:d.kx+x*c-y*s,y:d.yer+x*s+y*c};
 }
-function nisanAcisi(d,e){
-  var tx=nisan.aktif?nisan.x:e.fx+(yon>0?-1:1)*W*.15, ty=nisan.aktif?nisan.y:H*.3;
-  var a=Math.atan2(ty-e.fy,tx-e.fx);
-  if(a>0)a=(tx<e.fx)?-Math.PI*.97:-Math.PI*.03;
-  return Math.max(-Math.PI*.97,Math.min(-Math.PI*.03,a));        // yalnız yukarıya
+function durus(d){
+  var K=OKCU.kareler,tx=nisan.x,ty=nisan.y,kare="hazir",hedefEgim=0,aci=null;
+  if(yayBos>0){kare="birak";hedefEgim=egim;}            // ok yeni çıktı: kiriş boş, el geride
+  else if(nisanVar()){
+    // önce yatışsız vantuza göre hedefin açısı; ona en yakın gerili kare, kalan farkı gövde yatışı kapatır
+    var v1=sahneNoktasi(d,K.ger1.vx,K.ger1.vy,0,1);
+    var th=Math.atan2(v1.y-ty,tx-v1.x)*180/Math.PI;
+    kare=th<33?"ger1":"ger2";
+    hedefEgim=-Math.max(-12,Math.min(d.yatis,th-K[kare].aci))*Math.PI/180;   // en çok 10/18° geriye, 12° öne yatar
+  }
+  return {kare:kare,hedefEgim:hedefEgim};
 }
-
+function atisNoktasi(d){
+  var K=OKCU.kareler,dr=durus(d),k=K[dr.kare]||K.ger1;
+  return sahneNoktasi(d,k.vx,k.vy,egim,1);
+}
 /* ---------- Sorular ---------- */
 function sorulariKur(){
   var b=ICERIK.bolumler,sec=b.filter(function(x){return x.id===ayar.bolum;})[0];
@@ -384,7 +397,7 @@ function balonUret(bas){
   for(var k=0;k<10;k++){
     var x=pay+Math.random()*(W-2*pay),uzak=1e9;
     balonlar.forEach(function(b){if(!b.pat&&!b.son&&b.ilerleme<.4)uzak=Math.min(uzak,Math.abs(b.x0-x));});
-    if(Math.abs(x-d.kx)<d.kovW*.5)uzak*=.55;          // kovboyun tam üstü daha seyrek
+    if(x<d.kx+d.kovW*.3)uzak*=.5;                     // okçunun tam üstü daha seyrek
     if(uzak>en){en=uzak;enX=x;}
   }
   var r;do{r=Math.floor(Math.random()*RENK.length);}while(r===renkSon);renkSon=r;
@@ -462,11 +475,17 @@ function okAt(){
   if(!calisiyor||yayBos>0||bitti||kilit||!oge)return;
   if(donus>.02){bekleyenAtis=true;donusHedef=0;return;}     // önce nişan almak için arkasını döner, sonra atar
   bekleyenAtis=false;
-  var d=olcu(),e=eller(d),a=nisanAcisi(d,e),hiz=Math.max(900,H*1.7),c=Math.cos(a),s=Math.sin(a);
-  oklar.push({x:e.fx+c*d.kovH*.1,y:e.fy+s*d.kovH*.1,vx:c*hiz,vy:s*hiz,a:a,y0:e.fy});
-  yayBos=.3;geriTepme=1;Ses.efekt.ok();
+  var d=olcu(),dr=durus(d);egim=dr.hedefEgim;               // nişan anındaki duruşla at
+  var v=atisNoktasi(d),a=Math.atan2(nisan.y-v.y,nisan.x-v.x);
+  if(a>-.03)a=nisan.x<v.x?-Math.PI*.97:-.03;                 // yalnız yukarıya
+  var hiz=Math.max(900,H*1.7),c=Math.cos(a),s=Math.sin(a);
+  // Dokunulan balon okun hedefi olur: ok onu izler, yalnız ona çarpar (aradaki balonların önünden geçer)
+  var hedef=null,en=1e9;
+  balonlar.forEach(function(b){if(b.pat||b.son)return;var p=balonKonum(b,d),u=Math.hypot(p.x-nisan.x,p.y-nisan.y)/p.r;if(u<1.5&&u<en){en=u;hedef=b;}});
+  oklar.push({x:v.x,y:v.y,vx:c*hiz,vy:s*hiz,a:a,y0:v.y,hedef:hedef,hiz:hiz});
+  yayBos=.35;geriTepme=1;Ses.efekt.ok();
   donusBekle=DONUS_GECIKME;               // ok uçarken biraz bekle, sonra yavaşça bize dön
-  setTimeout(function(){if(!bekleyenAtis)nisan.aktif=false;},250);
+  nisan.aktif=false;
 }
 function nokta(ev){var r=cv.getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top};}
 cv.addEventListener("pointerdown",function(ev){if(!calisiyor)return;ev.preventDefault();Ses.kilitAc();var p=nokta(ev);nisan={x:p.x,y:p.y,aktif:true};donusHedef=0;donusBekle=0;yonHedef=p.x<W/2?1:-1;if(donus>.3)yon=yonHedef;/* bize dönükken doğrudan hedef tarafına döner */try{cv.setPointerCapture(ev.pointerId);}catch(e){}});
@@ -479,7 +498,7 @@ cv.addEventListener("pointerleave",function(ev){if(ev.pointerType==="mouse"&&!be
 function guncelle(dt){
   var d=olcu();zaman+=dt;
   if(yayBos>0)yayBos-=dt;geriTepme=Math.max(0,geriTepme-dt*5);
-  yon+=(yonHedef-yon)*Math.min(1,dt*9);
+  var dr=durus(d);egim+=(dr.hedefEgim-egim)*Math.min(1,dt*(yayBos>0?2:10));
   if(donusBekle>0){donusBekle-=dt;if(donusBekle<=0&&!bekleyenAtis)donusHedef=1;}
   if(donus<donusHedef)donus=Math.min(donusHedef,donus+dt/DONUS_ON);
   else if(donus>donusHedef)donus=Math.max(donusHedef,donus-dt/DONUS_ARKA);
@@ -498,8 +517,11 @@ function guncelle(dt){
   oklar.forEach(function(o){
     var adim=4,h=dt/adim;
     for(var k=0;k<adim&&!o.bitti;k++){
+      if(o.hedef&&!o.hedef.pat&&!o.hedef.son){   // hedef balonu izle
+        var hp=balonKonum(o.hedef,d),ha=Math.atan2(hp.y-o.y,hp.x-o.x);o.vx=Math.cos(ha)*o.hiz;o.vy=Math.sin(ha)*o.hiz;o.a=ha;
+      }else if(o.hedef){o.hedef=null;}
       o.x+=o.vx*h;o.y+=o.vy*h;
-      for(var i=balonlar.length-1;i>=0;i--){var b=balonlar[i];if(b.pat||b.son)continue;var p=balonKonum(b,d);
+      for(var i=balonlar.length-1;i>=0;i--){var b=balonlar[i];if(b.pat||b.son)continue;if(o.hedef&&b!==o.hedef)continue;var p=balonKonum(b,d);
         var dx=(o.x-p.x)/(p.r*.92),dy=(o.y-p.y)/p.r;if(dx*dx+dy*dy<=1){o.bitti=true;isabet(b,p);break;}}
       if(o.y<-40||o.x<-40||o.x>W+40)o.bitti=true;
     }
@@ -536,32 +558,20 @@ function okSekli(x0,uzun){
   ctx.strokeStyle="#9a6a38";ctx.lineWidth=Math.max(2,uzun*.04);ctx.beginPath();ctx.moveTo(x0,0);ctx.lineTo(x0+uzun,0);ctx.stroke();
 }
 function kovboyCiz(d){
-  var e=eller(d),a=nisanAcisi(d,e),yay=d.kovH*.2,c=Math.cos(a),s=Math.sin(a);
-  ctx.fillStyle="rgba(40,60,20,.18)";ctx.beginPath();ctx.ellipse(d.kx,d.yer-2,d.kovW*.42,d.kovH*.035,0,0,6.29);ctx.fill();
-  var onde=donus>=.5&&IMG_OK.kovboyOn,im=onde?IMG.kovboyOn:IMG.kovboy;
-  if(IMG_OK.kovboy){var gw=onde?d.kovH*KOV.onW/KOV.onH:d.kovW;
-    ctx.save();ctx.translate(d.kx,e.y0);ctx.scale(yon*e.sx,1);ctx.drawImage(im,-gw/2,0,gw,d.kovH);ctx.restore();}
-  if(donus>=.5)return;                          // yüzü bize dönükken yay görünmez
-  ctx.save();ctx.globalAlpha=Math.max(0,1-donus*2.2);
-  // yay: yumrukta, nişan yönüne dik; kiriş gerili iken sağ ele, boşken yaya yakın
-  var nx=-s*e.sx,ny=c;
-  var u1x=e.fx+nx*yay,u1y=e.fy+ny*yay,u2x=e.fx-nx*yay,u2y=e.fy-ny*yay;
-  var gerili=yayBos<=0&&!!oge&&!kilit;
-  var cx=gerili?e.hx:e.fx-c*yay*.1,cy=gerili?e.hy:e.fy-s*yay*.1;
-  ctx.strokeStyle="#5b4a3a";ctx.lineWidth=Math.max(1.5,yay*.035);ctx.lineCap="round";ctx.beginPath();ctx.moveTo(u1x,u1y);ctx.lineTo(cx,cy);ctx.lineTo(u2x,u2y);ctx.stroke();
-  ctx.strokeStyle="#8b5a2b";ctx.lineWidth=Math.max(5,yay*.13);
-  ctx.beginPath();ctx.moveTo(u1x,u1y);ctx.quadraticCurveTo(e.fx+c*yay*1.05,e.fy+s*yay*1.05,u2x,u2y);ctx.stroke();
-  ctx.strokeStyle="#d9a066";ctx.lineWidth=Math.max(2,yay*.045);ctx.stroke();
-  ctx.fillStyle="#e11d48";ctx.beginPath();ctx.arc(e.fx,e.fy,yay*.13,0,6.29);ctx.fill();
-  if(gerili){
-    var kuyruk=Math.hypot(e.fx-cx,e.fy-cy),uz=kuyruk+yay*.95;
-    ctx.save();ctx.translate(e.fx,e.fy);ctx.rotate(a);okSekli(-kuyruk*.98,uz);ctx.restore();
-    if(nisan.aktif&&donus<.02){
-      ctx.save();ctx.setLineDash([7,12]);ctx.strokeStyle="rgba(234,88,12,.6)";ctx.lineWidth=3;ctx.beginPath();
-      ctx.moveTo(e.fx+c*yay,e.fy+s*yay);ctx.lineTo(e.fx+c*Math.min(W,H)*.55,e.fy+s*Math.min(W,H)*.55);ctx.stroke();ctx.restore();
-    }
+  var dr=durus(d),sx=donusOlcek(),onde=donus>=.5;
+  var ad=onde?"okcuOn":{hazir:"okcuHazir",ger1:"okcuGer1",ger2:"okcuGer2",birak:"okcuBirak"}[dr.kare];
+  if(!IMG_OK[ad])ad=IMG_OK.okcuHazir?"okcuHazir":null;
+  var nefes=Math.sin(zaman*2.2)*d.kovH*.005,zipla=Math.sin(donus*Math.PI)*d.kovH*.03,tepme=geriTepme*d.kovH*.012;
+  ctx.fillStyle="rgba(40,60,20,.18)";ctx.beginPath();ctx.ellipse(d.kx,d.yer-2,d.kovW*.4,d.kovH*.03,0,0,6.29);ctx.fill();
+  if(ad){
+    ctx.save();ctx.translate(d.kx,d.yer);ctx.rotate(onde?0:egim*(1-donus*2));ctx.scale(sx,1);
+    ctx.drawImage(IMG[ad],-d.kovW/2,-d.kovH-nefes-zipla+tepme,d.kovW,d.kovH);ctx.restore();
   }
-  ctx.restore();
+  if(nisanVar()&&donus<.02){                  // nişan çizgisi: vantuzdan hedefe doğru
+    var v=atisNoktasi(d),a=Math.atan2(nisan.y-v.y,nisan.x-v.x),L=Math.min(Math.hypot(nisan.x-v.x,nisan.y-v.y),Math.min(W,H)*.6);
+    ctx.save();ctx.setLineDash([7,12]);ctx.strokeStyle="rgba(234,88,12,.6)";ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(v.x,v.y);ctx.lineTo(v.x+Math.cos(a)*L,v.y+Math.sin(a)*L);ctx.stroke();ctx.restore();
+  }
 }
 function ucanOklar(d){
   oklar.forEach(function(o){
@@ -666,7 +676,8 @@ boyutla();
 window.__oyun={get durum(){return {calisiyor:calisiyor,oi:oi,hi:hi,oge:oge,kilit:kilit,bitti:bitti,dogru:dogruSay,yanlis:yanlisSay,toplam:ogeler.length,img:IMG_OK,boyali:BOYALI.length};},
   donus:function(){return {donus:donus,hedef:donusHedef,bekleyen:bekleyenAtis};},
   balonlar:function(){var d=olcu();return balonlar.filter(function(b){return !b.pat&&!b.son;}).map(function(b){var p=balonKonum(b,d);return {hece:b.hece,x:p.x,y:p.y,r:p.r,ilerleme:b.ilerleme,sure:b.sure,faz:b.faz};});},
-  olcu:function(){var d=olcu(),e=eller(d);return {fx:e.fx,fy:e.fy,hiz:Math.max(900,H*1.7),W:W,H:H,R:d.R};}};
+  olcu:function(){var d=olcu(),v=atisNoktasi(d);return {fx:v.x,fy:v.y,hiz:Math.max(900,H*1.7),W:W,H:H,R:d.R};},
+  durus:function(){var d=olcu();return {kare:durus(d).kare,egim:egim,donus:donus};}};
 })();
 </script>
 </body>
