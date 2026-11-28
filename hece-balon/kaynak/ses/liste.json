@@ -1,0 +1,415 @@
+{
+ "c_b1_01": {
+  "hedef": "Ali, tel al.",
+  "okunan": "Ali, tel al.",
+  "duyulan": "Ali, tel al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_01": {
+  "hedef": "tel.",
+  "okunan": "tel.",
+  "duyulan": "tel.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_02": {
+  "hedef": "Ela, lale al.",
+  "okunan": "Ela, lale al.",
+  "duyulan": "Ela, la la.",
+  "benzerlik": 0.8,
+  "gecti": true
+ },
+ "k_b1_02": {
+  "hedef": "lale.",
+  "okunan": "Lale.",
+  "duyulan": "Lale.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_03": {
+  "hedef": "Nil, nane al.",
+  "okunan": "Nil, nane al.",
+  "duyulan": "Nil, Nane Al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_03": {
+  "hedef": "nane.",
+  "okunan": "nane!",
+  "duyulan": "Nane.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_04": {
+  "hedef": "Ela, lila lale al.",
+  "okunan": "Ela, lila lale al.",
+  "duyulan": "Ela, Lila, Lale, Al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_04": {
+  "hedef": "lila.",
+  "okunan": "lila.",
+  "duyulan": "Lila.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_05": {
+  "hedef": "Nine, elli lale al.",
+  "okunan": "Nine, elli lale al.",
+  "duyulan": "Nine, Ellie Lalial.",
+  "benzerlik": 0.88,
+  "gecti": true
+ },
+ "k_b1_05": {
+  "hedef": "elli.",
+  "okunan": "elli.",
+  "duyulan": "Ellie.",
+  "benzerlik": 0.89,
+  "gecti": false
+ },
+ "c_b1_06": {
+  "hedef": "Ali, anten al.",
+  "okunan": "Ali, anten al.",
+  "duyulan": "Ali, Anton Al.",
+  "benzerlik": 0.92,
+  "gecti": true
+ },
+ "k_b1_06": {
+  "hedef": "anten.",
+  "okunan": "anten.",
+  "duyulan": "Anton.",
+  "benzerlik": 0.8,
+  "gecti": false
+ },
+ "c_b1_07": {
+  "hedef": "Ela, tane tane anlat.",
+  "okunan": "Ela, tane tane anlat.",
+  "duyulan": "Ela, tene tene anlat.",
+  "benzerlik": 0.89,
+  "gecti": true
+ },
+ "k_b1_07": {
+  "hedef": "anlat.",
+  "okunan": "anlat.",
+  "duyulan": "Anlat.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_08": {
+  "hedef": "Talat ile Ali atlet.",
+  "okunan": "Talat ile Ali atlet.",
+  "duyulan": "talat ile Ali atlet.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_08": {
+  "hedef": "atlet.",
+  "okunan": "atlet.",
+  "duyulan": "Atlet.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_09": {
+  "hedef": "Talat, alet al.",
+  "okunan": "Talat, alet al.",
+  "duyulan": "talat, alat, al.",
+  "benzerlik": 0.92,
+  "gecti": true
+ },
+ "k_b1_09": {
+  "hedef": "alet.",
+  "okunan": "alet.",
+  "duyulan": "Alet.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_10": {
+  "hedef": "Ela, tatili anlat.",
+  "okunan": "Ela, tatili anlat.",
+  "duyulan": "Ela, tatili anlat.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_10": {
+  "hedef": "tatili.",
+  "okunan": "tatili.",
+  "duyulan": "tatili.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_11": {
+  "hedef": "Ali, naneli eti tat.",
+  "okunan": "Ali, naneli eti tat!",
+  "duyulan": "Ali, Naneli eti tak.",
+  "benzerlik": 0.94,
+  "gecti": true
+ },
+ "k_b1_11": {
+  "hedef": "naneli.",
+  "okunan": "Naneli!",
+  "duyulan": "Naneli.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_12": {
+  "hedef": "Nil, eline lale al.",
+  "okunan": "Nil, eline lale al!",
+  "duyulan": "Nil, Eleni Lali, Al.",
+  "benzerlik": 0.82,
+  "gecti": true
+ },
+ "k_b1_12": {
+  "hedef": "eline.",
+  "okunan": "Eline!",
+  "duyulan": "eline.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_01": {
+  "hedef": "Emel, kek al.",
+  "okunan": "Emel, kek al.",
+  "duyulan": "Emel, kek al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b2_01": {
+  "hedef": "kek.",
+  "okunan": "kek.",
+  "duyulan": "kek.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_02": {
+  "hedef": "Kerem, tane tane oku.",
+  "okunan": "Kerem, tane tane oku.",
+  "duyulan": "Kerem, tanetan oku.",
+  "benzerlik": 0.94,
+  "gecti": true
+ },
+ "k_b2_02": {
+  "hedef": "oku.",
+  "okunan": "Oku.",
+  "duyulan": "Oku.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_03": {
+  "hedef": "Murat kule kurar.",
+  "okunan": "Murat kule kurar.",
+  "duyulan": "Murat Kulekurar.",
+  "benzerlik": 0.97,
+  "gecti": true
+ },
+ "k_b2_03": {
+  "hedef": "kule.",
+  "okunan": "kule, kule.",
+  "duyulan": "Kula, kula.",
+  "benzerlik": 0.46,
+  "gecti": false
+ },
+ "c_b2_04": {
+  "hedef": "Anne, elma al.",
+  "okunan": "Anne, elma al.",
+  "duyulan": "Anna, Elma Al.",
+  "benzerlik": 0.92,
+  "gecti": true
+ },
+ "k_b2_04": {
+  "hedef": "elma.",
+  "okunan": "elma.",
+  "duyulan": "Elma.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_05": {
+  "hedef": "Umut, kalem tut.",
+  "okunan": "Umut, kalem tut!",
+  "duyulan": "Umut, kalem tut.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b2_05": {
+  "hedef": "kalem.",
+  "okunan": "kalem.",
+  "duyulan": "Callum.",
+  "benzerlik": 0.55,
+  "gecti": false
+ },
+ "c_b2_06": {
+  "hedef": "Okan, okul tatil!",
+  "okunan": "Okan, okul tatil!",
+  "duyulan": "Okan okul tatil.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b2_06": {
+  "hedef": "okul.",
+  "okunan": "okul.",
+  "duyulan": "Okul.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_07": {
+  "hedef": "Onur, erken kalk.",
+  "okunan": "Onur, erken kalk.",
+  "duyulan": "Onur, erken kalk.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b2_07": {
+  "hedef": "erken.",
+  "okunan": "erken.",
+  "duyulan": "erken.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_08": {
+  "hedef": "Nur ile Mert mutlu.",
+  "okunan": "Nur ile Mert mutlu.",
+  "duyulan": "Nur ile Mert mutlu.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b2_08": {
+  "hedef": "mutlu.",
+  "okunan": "mutlu.",
+  "duyulan": "Mutlu.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_09": {
+  "hedef": "Ela, tırtıl minik.",
+  "okunan": "Ela, tırtıl minik.",
+  "duyulan": "Ela, Turtle Minik.",
+  "benzerlik": 0.88,
+  "gecti": true
+ },
+ "k_b2_09": {
+  "hedef": "tırtıl.",
+  "okunan": "tırtıl.",
+  "duyulan": "Turtle.",
+  "benzerlik": 0.67,
+  "gecti": false
+ },
+ "c_b2_10": {
+  "hedef": "Kemal, makarna al.",
+  "okunan": "Kemal, makarna al.",
+  "duyulan": "Kemal, Macarla al.",
+  "benzerlik": 0.88,
+  "gecti": true
+ },
+ "k_b2_10": {
+  "hedef": "makarna.",
+  "okunan": "makarna!",
+  "duyulan": "Macarna.",
+  "benzerlik": 0.86,
+  "gecti": false
+ },
+ "c_b2_11": {
+  "hedef": "Irmak limonlu kek tattı.",
+  "okunan": "Irmak limonlu kek tattı.",
+  "duyulan": "İrmak limonlu kek tattı.",
+  "benzerlik": 0.96,
+  "gecti": true
+ },
+ "k_b2_11": {
+  "hedef": "limonlu.",
+  "okunan": "limonlu!",
+  "duyulan": "Limonlu.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_12": {
+  "hedef": "Meral, kalemini unutma.",
+  "okunan": "Meral, kalemini unutma.",
+  "duyulan": "Meryl, kalemine unutma.",
+  "benzerlik": 0.9,
+  "gecti": true
+ },
+ "k_b2_12": {
+  "hedef": "unutma.",
+  "okunan": "unutma!",
+  "duyulan": "Anutma.",
+  "benzerlik": 0.83,
+  "gecti": false
+ },
+ "y_baslangic": {
+  "hedef": "Balonlardaki heceleri sırayla vur, cümleyi tamamla!",
+  "okunan": "Balonlardaki heceleri sırayla vur, cümleyi tamamla!",
+  "duyulan": "Balonlardaki heceleri sırayla vur, cümleyi tamamla.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_anetil": {
+  "hedef": "Birinci bölüm: Anetil harfleri!",
+  "okunan": "Birinci bölüm: Anetil harfleri!",
+  "duyulan": "Birinci Bölüm Anetil Harfleri.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_okurim": {
+  "hedef": "İkinci bölüm: Okurım harfleri!",
+  "okunan": "İkinci bölüm: Okurım harfleri!",
+  "duyulan": "İkinci bölüm, okurum harfleri.",
+  "benzerlik": 0.96,
+  "gecti": true
+ },
+ "y_karisik": {
+  "hedef": "Karışık bölüm: iki grup birlikte!",
+  "okunan": "Karışık bölüm: iki grup birlikte!",
+  "duyulan": "Karışık bölüm iki grup birlikte.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_dogru_1": {
+  "hedef": "Aferin!",
+  "okunan": "Aferin!",
+  "duyulan": "Afrin.",
+  "benzerlik": 0.91,
+  "gecti": true
+ },
+ "y_dogru_2": {
+  "hedef": "Harika!",
+  "okunan": "Harika!",
+  "duyulan": "Ha?",
+  "benzerlik": 0.5,
+  "gecti": false
+ },
+ "y_dogru_3": {
+  "hedef": "Çok güzel!",
+  "okunan": "Çok güzel!",
+  "duyulan": "Çok güzel.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_dogru_4": {
+  "hedef": "Tam isabet!",
+  "okunan": "Tam isabet!",
+  "duyulan": "Tam, İsabet.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_yanlis_1": {
+  "hedef": "Bir daha dene.",
+  "okunan": "Bir daha dene.",
+  "duyulan": "Bir daha değil ne?",
+  "benzerlik": 0.87,
+  "gecti": true
+ },
+ "y_yanlis_2": {
+  "hedef": "Olsun, yeniden bak.",
+  "okunan": "Olsun, yeniden bak.",
+  "duyulan": "Olsun, yeniden bak.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_bitis": {
+  "hedef": "Tebrikler! Bütün cümleleri tamamladın.",
+  "okunan": "Tebrikler! Bütün cümleleri tamamladın.",
+  "duyulan": "Tebrikler, bütün cümleleri tamamladın.",
+  "benzerlik": 1.0,
+  "gecti": true
+ }
+}
