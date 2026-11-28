@@ -15,6 +15,8 @@
 - Kelime tamamlanınca kelime, sonra bütün cümle seslendirilir; sıradaki cümleye geçilir.
 - Yanlış hece vurulursa balon sallanır, alttaki şerit aranan heceyi söyler; üst üste iki yanlışta kısa bir
   sesli teşvik gelir. Puan düşmez.
+- ⬅ Geri tuşu (ya da Esc) oyunu durdurup bölüm seçimine döner; bölüm seçimindeki "⬅ Oyunlar" sitede oyun
+  listesine, tek başına açıldığında ders listesine götürür.
 - 🔊 düğmesi cümleyi okur. Giriş ekranında bölüm (ANETİL, OKURIM, KARIŞIK) ve küçük / BÜYÜK harf seçilir.
 - Her bölümde 12 cümle; bitince yıldızlı "Tebrikler" ekranı, alkış ve sesli kutlama.
 

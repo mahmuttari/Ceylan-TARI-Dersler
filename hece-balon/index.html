@@ -31,6 +31,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn{cursor:pointer;border-color:#38bdf8;box-shadow:0 4px 0 #bae6fd;background:#effaff;color:#075985}
 .btn.on{border-color:#22c55e;box-shadow:0 4px 0 #bbf7d0;background:#f0fdf4;color:#166534}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
+.geri{border-color:#fb923c;box-shadow:0 4px 0 #fed7aa;background:#fff7ed;color:#9a3412;min-width:44px}
+.card{position:relative}
+.card .emoji{pointer-events:none;margin-top:clamp(18px,4vh,30px)}
+.cik{position:absolute;z-index:3;left:12px;top:12px;border:3px solid #fdba74;background:#fff7ed;color:#9a3412;border-radius:16px;padding:.3em .7em;font-weight:700;font-size:clamp(14px,2vh,18px);box-shadow:0 4px 0 #fed7aa;min-height:44px;cursor:pointer}
+.cik:active{transform:translateY(3px);box-shadow:0 1px 0 #fed7aa}
 
 .stage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:#bfe9ff}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
@@ -85,7 +90,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   .status{padding:.25em 6px;flex-wrap:nowrap;gap:.35em;font-size:12px}
   .chip{padding:0 .5em;border-width:2px;height:2em}
   .prog{order:0;flex:1 1 60px;width:auto;min-width:50px}
-  .tamyazi{display:none}
+  .tamyazi,.geriyazi{display:none}
   .footer{min-height:0;padding:.25em 8px;font-size:13px}
   .cumle{font-size:clamp(18px,6.5vh,30px)}
 }
@@ -99,6 +104,7 @@ window.VERI={"icerik":{"bolumler":[{"id":"anetil","ad":"ANETİL","harfler":"anet
 <div class="app">
   <div class="band"><div class="t1">🌸 Sınıf Öğretmeni Ceylan&nbsp;Tarı 🌸</div><div class="t2">🤠 HECE BALONLARI 🎈</div></div>
   <section class="status">
+    <button class="chip btn geri" id="geriBtn" type="button" aria-label="Geri: bölüm seçimine dön">⬅<span class="geriyazi"> Geri</span></button>
     <div class="chip">📖 <span id="bolumAd">ANETİL</span></div>
     <div class="chip">📝 <strong id="sira">1</strong> / <span id="toplam">12</span></div>
     <div class="chip">✅ <strong id="dogru">0</strong></div>
@@ -116,6 +122,7 @@ window.VERI={"icerik":{"bolumler":[{"id":"anetil","ad":"ANETİL","harfler":"anet
 
 <div class="overlay" id="giris">
   <div class="card">
+    <button class="cik" id="cikBtn" type="button" aria-label="Oyunlardan çık">⬅ Oyunlar</button>
     <div class="emoji">🤠🏹🎈</div>
     <h1>Hece Balonları</h1>
     <p>Gökyüzünden hece balonları iniyor!</p>
@@ -652,6 +659,22 @@ function konfeti(n){
     x.addEventListener("click",function(){ayar.harf=x.dataset.harf;Ses.kilitAc();Ses.efekt.tik();Array.prototype.forEach.call($("harfSecim").children,function(y){y.classList.toggle("on",y===x);});});
   });
 })();
+/* ---------- Geri: oyundan bölüm seçimine, bölüm seçiminden oyun listesine ---------- */
+function geri(){
+  if(!$("giris").hidden){cik();return;}
+  acilisNo++;calisiyor=false;bitti=false;kilit=true;oge=null;
+  balonlar=[];oklar=[];parcalar=[];yazilar=[];nisan.aktif=false;bekleyenAtis=false;donus=1;donusHedef=1;
+  Ses.sustur();Ses.alkisDur();
+  $("cumle").hidden=true;$("bitis").hidden=true;$("giris").hidden=false;mesaj("🎯 Balona dokun, kovboy ok atsın!");
+}
+function cik(){
+  Ses.sustur();Ses.alkisDur();
+  try{if(window.parent&&window.parent!==window){var b=window.parent.document.getElementById("backBtn");if(b){b.click();return;}}}catch(e){}
+  if(history.length>1)history.back();else location.href="../index.html";
+}
+$("geriBtn").addEventListener("click",geri);
+$("cikBtn").addEventListener("click",cik);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")geri();});
 $("baslaBtn").addEventListener("click",basla);
 $("tekrarBtn").addEventListener("click",function(){Ses.alkisDur();Ses.sustur();$("bitis").hidden=true;$("giris").hidden=false;});
 $("dinleBtn").addEventListener("click",function(){if(oge)Ses.soyle("c_"+oge.id);});
