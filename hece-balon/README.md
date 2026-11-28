@@ -26,7 +26,8 @@
 | `kaynak/gorsel/` | Kovboy (arkadan okçu duruşu; önden el sallayan), arka plan, balon (renklendirilmek üzere gri), ok; `olcu.json` el noktaları ve oranlar |
 | `kaynak/ses/` | Seslendirmeler (`c_*` cümle, `k_*` kelime, `y_*` yönerge) ve `liste.json` (metin, duyulan, doğrulama) |
 | `araclar/denetle.py` | İçerik denetimi: harf kısıtı, heceleme, çeldiriciler, sıra |
-| `araclar/seslendir.py` | Evren ile seslendirme ve konuşma tanımayla doğrulama |
+| `araclar/huhu-sesleri.py` | Huhu Yolu'ndaki hazır ElevenLabs kayıtlarını alır |
+| `araclar/seslendir.py` | Eksik kayıtları ElevenLabs (Deniz) ile üretir, konuşma tanımayla doğrular; kredi yetmezse harcamadan durur |
 | `araclar/derle.py` | Hepsini tek dosyaya (`index.html`) gömer |
 | `index.html` | Derlenmiş oyun (elle düzenlenmez) |
 
@@ -37,17 +38,21 @@
   üç heceliler gelir. Çeldiriciler tipik karışıklıkları hedefler (na/an, tel/tal, ı/i, o/u).
 - **Görseller:** ChatGPT hesabıyla Codex görsel üretimi (kovboy arkadan ve önden, arka plan; balon ve ok Balon Avı'ndan).
   Codex yay görseli üretmeyi reddettiği için yay ve kiriş kodla çizilir.
-- **Sesler:** Evren `voxcpm2` (kadın sesi "nova"); her kayıt Evren `qwen3-asr` ile yazıya dökülüp metinle
-  karşılaştırıldı. Tek hece seslendirmesi güvenilir çıkmadığı için heceler okunmaz; doğru hece neşeli bir
-  çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. Alkış: Wikimedia Commons
-  "Clapping hurray.ogg" (kamu malı, N Harfi Akvaryumu'ndan). Suno ve ElevenLabs kredisi yetmediği için
-  kullanılmadı.
+- **Sesler:** ElevenLabs "Deniz - Warm Turkish Storyteller" sesi (Huhu Yolu ve Balon Avı ile aynı ses).
+  19 kelime ve övgü/teşvik sözleri Huhu Yolu'nun hazır kayıtlarından alındı (`araclar/huhu-sesleri.py`).
+  Cümleler ve kalan sözler ElevenLabs kredisi yenilenene (5 Aralık 2026) kadar cihazın Türkçe sesiyle
+  (Google / Apple) okunur; `araclar/seslendir.py` o gün hepsini Deniz sesiyle üretip yerine koyar.
+  Evren (voxcpm2) denendi, Türkçe telaffuzu yetersiz bulunduğu için kullanılmıyor. Heceler tek başına okunmaz;
+  doğru hece neşeli bir çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. Alkış:
+  Wikimedia Commons "Clapping hurray.ogg" (kamu malı, N Harfi Akvaryumu'ndan).
 - **Yazı tipi:** OkulHarf (Quicksand / SIL OFL 1.1'den türetilmiş, dik temel harf "a"), Balon Avı'ndan.
 
 ## Güncelleme
 
 ```sh
 python3 araclar/denetle.py kaynak/icerik.json   # içerik değiştiyse
-python3 araclar/seslendir.py                     # yalnız metni değişen kayıtlar yeniden üretilir
+python3 araclar/huhu-sesleri.py ../../huhu-yolu-app   # Huhu Yolu'ndaki hazır kayıtlar
+python3 araclar/seslendir.py --kuru              # ElevenLabs'te ne üretileceği ve kaç karakter tutacağı
+python3 araclar/seslendir.py                     # eksik kayıtları üret
 python3 araclar/derle.py                         # index.html
 ```

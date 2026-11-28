@@ -179,7 +179,8 @@ function boya(){
 var KOV=V.kovboy||{fx:.077,fy:.341,hx:.893,hy:.377,w:783,h:1519};
 var BALON_GOVDE=V.balonGovde||.88, OK_ORAN=V.okOran||.23;
 
-/* ---------- Ses motoru: Evren seslendirmeleri (gömülü mp3) + tarayıcıda üretilen efektler ---------- */
+/* ---------- Ses motoru: ElevenLabs "Deniz" kayıtları (gömülü mp3); kaydı olmayan söz cihazın Türkçe sesiyle
+   okunur (speechSynthesis); ok, patlama, çan sesleri tarayıcıda üretilir ---------- */
 var Ses=(function(){
   var ctx=null,ana=null,tampon={},bekleyen={},acik=true,calan=null,sira=0;
   function baglam(){
@@ -201,13 +202,37 @@ var Ses=(function(){
     return bekleyen[k];
   }
   function onYukle(liste){liste.forEach(function(k){yukle(k);});}
-  function sustur(){sira++;if(calan){try{calan.stop();}catch(e){}calan=null;}}
+  function sustur(){sira++;if(calan){try{calan.stop();}catch(e){}calan=null;}try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}}
+  var trSes=null;
+  function turkceSes(){
+    if(trSes)return trSes;
+    try{var vs=speechSynthesis.getVoices()||[],tr=vs.filter(function(v){return /^tr/i.test(v.lang);});
+      tr.sort(function(a,b){return (/google|yelda|online|natural|premium|enhanced/i.test(b.name)?1:0)-(/google|yelda|online|natural|premium|enhanced/i.test(a.name)?1:0);});
+      trSes=tr[0]||null;}catch(e){}
+    return trSes;
+  }
+  try{if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",function(){trSes=null;turkceSes();});}catch(e){}
+  function cihazOku(metin,no){
+    return new Promise(function(res){
+      try{
+        if(!window.speechSynthesis||!metin){res();return;}
+        var v=turkceSes();if(!v){res();return;}            // Türkçe ses yoksa yabancı sesle okutma
+        speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(metin);u.lang="tr-TR";u.voice=v;u.rate=.88;u.pitch=1.05;
+        var bitti=false;function son(){if(!bitti){bitti=true;res();}}
+        u.onend=son;u.onerror=son;speechSynthesis.speak(u);
+        setTimeout(son,Math.max(2500,metin.length*140));
+      }catch(e){res();}
+    });
+  }
   // Seslendirme: önceki konuşmayı keser; kayıt bitince (ya da ses kapalıysa hemen) çözülür.
   function soyle(k){
     if(!acik)return Promise.resolve();
     kilitAc();var no=++sira;
     return yukle(k).then(function(b){
-      if(!b||!acik||no!==sira)return;
+      if(!acik||no!==sira)return;
+      if(!b){var mt=(V.metin||{})[k];if(!mt)return;if(calan){try{calan.stop();}catch(e){}calan=null;}return cihazOku(mt,no);}
+      try{speechSynthesis.cancel();}catch(e){}
       if(calan){try{calan.stop();}catch(e){}calan=null;}
       return new Promise(function(res){
         var s=ctx.createBufferSource();s.buffer=b;s.connect(ana);s.onended=function(){if(calan===s)calan=null;res();};
@@ -583,7 +608,10 @@ function bitir(){
     $("bitisMetin").textContent=yanlisSay===0?"Hiç yanlış yapmadan bütün cümleleri tamamladın! 🌟":"Bütün cümleleri tamamladın! 👏";
     $("bitis").hidden=false;
     Ses.alkis();konfeti(20);setTimeout(function(){konfeti(16);},400);
-    setTimeout(function(){Ses.soyle("y_bitis");},900);
+    setTimeout(function(){
+      if(yanlisSay===0&&(V.ses||{}).y_bitis_tam)Ses.soyle("y_bitis_tam");
+      else Ses.soyle("y_yasasin").then(function(){return Ses.soyle("y_bitis");});
+    },900);
   },700);
 }
 function konfeti(n){

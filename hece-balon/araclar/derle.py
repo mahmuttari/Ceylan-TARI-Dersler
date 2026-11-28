@@ -32,10 +32,13 @@ def main():
     liste = json.loads((K / 'ses' / 'liste.json').read_text(encoding='utf-8'))
     # Yalnız konuşma tanıma doğrulamasından geçen kayıtlar gömülür; geçmeyen kelime kaydı yerine oyun yalnız cümleyi okur.
     ses = {k: b64(K / 'ses' / f'{k}.mp3') for k in sorted(liste) if liste[k].get('gecti') and (K / 'ses' / f'{k}.mp3').exists()}
-    gerekli = {'c_' + o['id'] for b in icerik['bolumler'] for o in b['ogeler']}
-    eksik = sorted(gerekli - set(ses))
-    if eksik:
-        sys.exit(f'Eksik seslendirme: {eksik} (önce araclar/seslendir.py)')
+    # Kaydı olmayan sözler oyunda cihazın Türkçe sesiyle okunur; metinleri buradan gider.
+    metin = {'c_' + o['id']: o['cumle'] for b in icerik['bolumler'] for o in b['ogeler']}
+    y = icerik['yonergeler']
+    metin.update({'y_baslangic': y['baslangic'], 'y_anetil': 'Birinci bölüm: Anetil harfleri!',
+                  'y_okurim': 'İkinci bölüm: Okurım harfleri!', 'y_karisik': 'Karışık bölüm: iki grup birlikte!',
+                  'y_bitis': 'Tebrikler! Bütün cümleleri tamamladın.'})
+    cihaz = sorted(k for k in metin if k not in ses)
 
     balon = (DEPO / 'dersler' / '1i-vur-balon-avi.html').read_text(encoding='utf-8')
     m = re.search(r'var F=(\[\[.*?\]\]);', balon, re.S)
@@ -48,7 +51,7 @@ def main():
         'icerik': icerik, 'gorsel': gorsel,
         'kovboy': {k: olcu[k] for k in ('fx', 'fy', 'hx', 'hy', 'w', 'h', 'onW', 'onH')},
         'balonGovde': olcu['balonGovde'], 'okOran': olcu['okOran'],
-        'ses': ses, 'alkis': alkis, 'font': font,
+        'ses': ses, 'metin': metin, 'alkis': alkis, 'font': font,
     }
     js = 'window.VERI=' + json.dumps(veri, ensure_ascii=False, separators=(',', ':')) + ';'
     js = js.replace('</', '<\\/')          # gömülü veride </script> kapanmasın
@@ -56,7 +59,7 @@ def main():
     assert sablon.count('/*__VERI__*/') == 1
     cikti = sablon.replace('/*__VERI__*/', js)
     (KOK / 'index.html').write_text(cikti, encoding='utf-8')
-    print(f'index.html: {len(cikti.encode()) / 1024:.0f} KB; {len(ses)} ses, {len(font)} yazı tipi ağırlığı, alkış: {"var" if alkis else "YOK"}')
+    print(f'index.html: {len(cikti.encode()) / 1024:.0f} KB; {len(ses)} kayıt, cihaz sesiyle okunacak {len(cihaz)} söz, {len(font)} yazı tipi ağırlığı, alkış: {"var" if alkis else "YOK"}')
     gecmeyen = [k for k, v in liste.items() if not v.get('gecti')]
     if gecmeyen:
         print('Gömülmeyen (doğrulamadan geçmeyen) kayıtlar:', gecmeyen)

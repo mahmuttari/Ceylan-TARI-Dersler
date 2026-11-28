@@ -1,145 +1,114 @@
 #!/usr/bin/env python3
-"""Hece Balonları seslendirmeleri: Evren (evren-llmapi.ssyz.org.tr) voxcpm2 modeli, "nova" sesi.
+"""Hece Balonları seslendirmeleri: ElevenLabs, "Deniz - Warm Turkish Storyteller" sesi (Huhu Yolu ve Balon Avı
+ile aynı ses ve ayarlar).
 
-Her kayıt üretildikten sonra Evren'in konuşma tanıma modeliyle (qwen3-asr) yazıya dökülür ve metinle
-karşılaştırılır; tutmazsa başka bir yazımla yeniden denenir. Kayıtlar perdeyi bozmadan %10 yavaşlatılır,
-24 kHz tek kanal 40 kb/sn mp3'e çevrilir ve kaynak/ses/<anahtar>.mp3 olarak saklanır. kaynak/ses/liste.json
-metni ve sonucu tutar; metni değişmeyen kayıt yeniden üretilmez.
+Eksik kayıtları üretir: bütün cümleler (c_*), Huhu Yolu'nda bulunmayan kelimeler (k_*) ve sözlü yönergeler
+(y_baslangic, y_anetil, y_okurim, y_karisik, y_bitis). Huhu Yolu'ndan alınan kayıtlara (araclar/huhu-sesleri.py)
+dokunmaz. Her kayıt ElevenLabs konuşma tanımasıyla (scribe_v1) yazıya dökülüp metinle karşılaştırılır.
+Çalışmadan önce kalan krediyi denetler; yetmiyorsa hiçbir şey harcamadan durur.
 
-Anahtar dosyaya yazılmaz: bulut ortamında vekil sunucu Authorization başlığını kendisi ekler. Kendi
-bilgisayarında EVREN_API_KEY ortam değişkeni tanımlanır.
+Anahtar dosyaya yazılmaz: bulut ortamında vekil sunucu xi-api-key başlığını kendisi ekler; kendi
+bilgisayarında ELEVENLABS_API_KEY ortam değişkeni tanımlanır.
 
-    python3 araclar/seslendir.py            # eksik ya da metni değişen kayıtları üret
-    python3 araclar/seslendir.py --hepsi    # hepsini yeniden üret
-    python3 araclar/seslendir.py --gecmeyen # yalnız doğrulamadan geçmeyenleri yeniden dene
+    python3 araclar/seslendir.py            # eksikleri üret
+    python3 araclar/seslendir.py --kuru     # yalnız ne üretileceğini ve kaç karakter tutacağını yaz
 """
-import difflib, json, os, re, subprocess, sys, tempfile, time, urllib.request
+import difflib, json, os, re, sys, time, urllib.request, uuid
 from pathlib import Path
 
 KOK = Path(__file__).resolve().parent.parent
 SES = KOK / 'kaynak' / 'ses'
-API = 'https://evren-llmapi.ssyz.org.tr/v1'
-ANAHTAR = os.environ.get('EVREN_API_KEY', 'proxy-injected')
-MODEL, SESI, ASR = 'voxcpm2', 'nova', 'qwen3-asr-1.7b'
+API = 'https://api.elevenlabs.io'
+ANAHTAR = os.environ.get('ELEVENLABS_API_KEY', 'proxy-injected')
+SES_KIMLIK = '2w5twzryiFg9VNnXphRP'      # Deniz - Warm Turkish Storyteller
+MODEL = 'eleven_v4_turbo'
+AYAR = {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.25, 'use_speaker_boost': True, 'speed': 0.92}
 
 ICERIK = json.loads((KOK / 'kaynak' / 'icerik.json').read_text(encoding='utf-8'))
-Y = ICERIK['yonergeler']
 
 
 def metinler():
-    """Anahtar -> okunacak yazımlar (ilki asıl metin; tutmazsa sıradaki denenir)."""
     m = {}
     for b in ICERIK['bolumler']:
         for o in b['ogeler']:
-            c = o['cumle']
-            sade_c = c.replace(',', '')
-            m['c_' + o['id']] = list(dict.fromkeys([c, c[:-1] + '!', sade_c, sade_c[:-1] + '!']))
-            k = o['eksik']
-            m['k_' + o['id']] = [k + '.', k + '!', f'{k}, {k}.', k.capitalize() + '.', k.capitalize() + '!']
-    m['y_baslangic'] = [Y['baslangic']]
-    m['y_anetil'] = ['Birinci bölüm: Anetil harfleri!']
-    m['y_okurim'] = ['İkinci bölüm: Okurım harfleri!']
-    m['y_karisik'] = ['Karışık bölüm: iki grup birlikte!']
-    for i, t in enumerate(Y['dogru'], 1):
-        m[f'y_dogru_{i}'] = [t]
-    for i, t in enumerate(Y['yanlis'], 1):
-        m[f'y_yanlis_{i}'] = [t]
-    m['y_bitis'] = [Y['bitis']]
+            m['c_' + o['id']] = o['cumle']
+            m['k_' + o['id']] = o['eksik']
+    y = ICERIK['yonergeler']
+    m.update({'y_baslangic': y['baslangic'], 'y_anetil': 'Birinci bölüm: Anetil harfleri!',
+              'y_okurim': 'İkinci bölüm: Okurım harfleri!', 'y_karisik': 'Karışık bölüm: iki grup birlikte!',
+              'y_bitis': 'Tebrikler! Bütün cümleleri tamamladın.'})
     return m
 
 
 def sade(t):
-    t = t.replace('I', 'ı').replace('İ', 'i').lower()
-    return re.sub(r'[^a-zçğıöşü0-9 ]', ' ', t).split()
+    return re.sub(r'[^a-zçğıöşü0-9 ]', ' ', t.replace('I', 'ı').replace('İ', 'i').lower()).split()
 
 
-def istek(yol, govde, dosya=None):
-    if dosya:
-        sinir = '----hecebalon' + str(time.time_ns())
-        parca = []
-        for ad, deger in govde.items():
-            parca.append(f'--{sinir}\r\nContent-Disposition: form-data; name="{ad}"\r\n\r\n{deger}\r\n'.encode())
-        parca.append(f'--{sinir}\r\nContent-Disposition: form-data; name="file"; filename="ses.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n'.encode())
-        parca.append(Path(dosya).read_bytes())
-        parca.append(f'\r\n--{sinir}--\r\n'.encode())
-        veri, tur = b''.join(parca), f'multipart/form-data; boundary={sinir}'
+def istek(yol, govde=None, form=None, dosya=None):
+    basliklar = {'xi-api-key': ANAHTAR}
+    if form is not None:
+        sinir = uuid.uuid4().hex
+        parca = [f'--{sinir}\r\nContent-Disposition: form-data; name="{a}"\r\n\r\n{d}\r\n'.encode() for a, d in form.items()]
+        parca.append(f'--{sinir}\r\nContent-Disposition: form-data; name="file"; filename="s.mp3"\r\nContent-Type: audio/mpeg\r\n\r\n'.encode())
+        parca += [Path(dosya).read_bytes(), f'\r\n--{sinir}--\r\n'.encode()]
+        veri = b''.join(parca); basliklar['Content-Type'] = f'multipart/form-data; boundary={sinir}'
+    elif govde is not None:
+        veri = json.dumps(govde).encode(); basliklar['Content-Type'] = 'application/json'
     else:
-        veri, tur = json.dumps(govde).encode(), 'application/json'
-    r = urllib.request.Request(API + yol, data=veri, method='POST',
-                               headers={'Authorization': 'Bearer ' + ANAHTAR, 'Content-Type': tur})
+        veri = None
+    r = urllib.request.Request(API + yol, data=veri, headers=basliklar, method='POST' if veri else 'GET')
     for deneme in range(4):
         try:
-            with urllib.request.urlopen(r, timeout=180) as y:
+            with urllib.request.urlopen(r, timeout=120) as y:
                 return y.read()
-        except Exception:  # ağ hatasında 2, 4, 8 sn bekleyip yeniden dene
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 402, 403, 422) or deneme == 3:
+                raise SystemExit(f'ElevenLabs {e.code}: {e.read()[:300]!r}')
+        except Exception:
             if deneme == 3:
                 raise
-            time.sleep(2 ** (deneme + 1))
+        time.sleep(2 ** (deneme + 1))
 
 
 def uret(metin, cikis):
-    ham = istek('/audio/speech', {'model': MODEL, 'input': metin, 'voice': SESI})
-    with tempfile.NamedTemporaryFile(suffix='.mp3', delete=False) as t:
-        t.write(ham)
-    sus = 'silenceremove=start_periods=1:start_threshold=-45dB'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', t.name,
-                    '-af', f'atempo=0.9,{sus},areverse,{sus},areverse,apad=pad_dur=0.12',
-                    '-ac', '1', '-ar', '24000', '-b:a', '40k', str(cikis)], check=True)
-    os.unlink(t.name)
+    govde = {'text': metin, 'model_id': MODEL, 'language_code': 'tr', 'voice_settings': AYAR}
+    if len(metin) <= 12:   # kısa metinde model dil şaşırmasın: önceki cümle yalnız bağlam verir, okunmaz
+        govde['previous_text'] = 'Şimdi birlikte okuyalım:'
+    cikis.write_bytes(istek(f'/v1/text-to-speech/{SES_KIMLIK}?output_format=mp3_44100_64', govde))
 
 
 def dok(dosya):
-    return json.loads(istek('/audio/transcriptions', {'model': ASR, 'language': 'tr'}, dosya=dosya)).get('text', '')
-
-
-def benzer(a, b):
-    return difflib.SequenceMatcher(None, ' '.join(sade(a)), ' '.join(sade(b))).ratio()
-
-
-def gecti_mi(k, hedef, duyulan):
-    if k.startswith('k_'):  # kelime kaydında kelimenin kendisi duyulmalı
-        return sade(hedef)[0] in sade(duyulan)
-    return benzer(hedef, duyulan) >= 0.8
+    return json.loads(istek('/v1/speech-to-text', form={'model_id': 'scribe_v1', 'language_code': 'tr'}, dosya=dosya)).get('text', '')
 
 
 def main():
-    hepsi = '--hepsi' in sys.argv
-    gecmeyen = '--gecmeyen' in sys.argv
-    SES.mkdir(parents=True, exist_ok=True)
+    kuru = '--kuru' in sys.argv
     liste_yol = SES / 'liste.json'
     liste = json.loads(liste_yol.read_text(encoding='utf-8')) if liste_yol.exists() else {}
     m = metinler()
-    for k in list(liste):
-        if k not in m:
-            liste.pop(k)
-            (SES / f'{k}.mp3').unlink(missing_ok=True)
+    gerekli = {k: t for k, t in m.items()
+               if not (liste.get(k, {}).get('gecti') and liste[k].get('hedef') == t and (SES / f'{k}.mp3').exists())}
+    karakter = sum(len(t) for t in gerekli.values())
+    print(f'Üretilecek {len(gerekli)} kayıt, yaklaşık {karakter} karakter:', ', '.join(gerekli))
+    if kuru or not gerekli:
+        return
+    a = json.loads(istek('/v1/user/subscription'))
+    kalan = a.get('character_limit', 0) - a.get('character_count', 0)
+    if kalan < karakter * 1.3:
+        sys.exit(f'Kredi yetmiyor: kalan {kalan}, gereken ~{karakter}. Hiçbir şey üretilmedi.')
     sorun = []
-    for k, yazimlar in m.items():
-        hedef = yazimlar[0]
-        eski = liste.get(k)
-        if not hepsi and eski and eski.get('hedef') == hedef and (SES / f'{k}.mp3').exists() and not (gecmeyen and not eski.get('gecti')):
-            if not eski.get('gecti'):
-                sorun.append(k)
-            continue
-        en_iyi = None
-        for y in yazimlar:
-            dosya = SES / f'{k}.mp3'
-            uret(y, dosya)
-            duyulan = dok(dosya)
-            oran, tamam = benzer(hedef, duyulan), gecti_mi(k, hedef, duyulan)
-            print(f'{k:14} {"✓" if tamam else "✗"} {oran:.2f}  "{y}" -> "{duyulan}"', flush=True)
-            aday = (tamam, oran, y, duyulan, dosya.read_bytes())
-            if en_iyi is None or aday[:2] > en_iyi[:2]:
-                en_iyi = aday
-            if tamam:
-                break
-        tamam, oran, y, duyulan, veri = en_iyi
-        (SES / f'{k}.mp3').write_bytes(veri)
-        liste[k] = {'hedef': hedef, 'okunan': y, 'duyulan': duyulan, 'benzerlik': round(oran, 2), 'gecti': tamam}
-        if not tamam:
+    for k, t in gerekli.items():
+        dosya = SES / f'{k}.mp3'
+        uret(t, dosya)
+        duyulan = dok(dosya)
+        oran = difflib.SequenceMatcher(None, ' '.join(sade(t)), ' '.join(sade(duyulan))).ratio()
+        gecti = (sade(t)[0] in sade(duyulan)) if k.startswith('k_') else oran >= 0.8
+        liste[k] = {'hedef': t, 'kaynak': 'ElevenLabs (Deniz)', 'okunan': t, 'duyulan': duyulan, 'benzerlik': round(oran, 2), 'gecti': gecti}
+        print(f'{k:14} {"✓" if gecti else "✗"} {oran:.2f}  "{t}" -> "{duyulan}"', flush=True)
+        if not gecti:
             sorun.append(k)
         liste_yol.write_text(json.dumps(liste, ensure_ascii=False, indent=1), encoding='utf-8')
-    print(f'\n{len(m)} kayıt; doğrulamadan geçmeyen: {len(sorun)} {sorun}')
+    print(f'Bitti; doğrulamadan geçmeyen: {sorun}')
 
 
 if __name__ == '__main__':
