@@ -1,0 +1,8 @@
+# ceylanogretmen.com - Netlify ayarları
+# Statik dosyalar kök klasörde; işlevler netlify/functions altında (Functions 2.0, yol tanımı işlevin içinde).
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
