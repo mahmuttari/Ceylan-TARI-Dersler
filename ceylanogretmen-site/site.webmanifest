@@ -1,0 +1,21 @@
+{
+ "name": "Ceylan Öğretmen – 1. Sınıf Eğitici Oyunlar",
+ "short_name": "Ceylan Öğretmen",
+ "lang": "tr",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#e0f2fe",
+ "theme_color": "#e0f2fe",
+ "icons": [
+  {
+   "src": "/simge/simge-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/simge/simge-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

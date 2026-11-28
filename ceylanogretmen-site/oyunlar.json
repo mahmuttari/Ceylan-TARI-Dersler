@@ -1,0 +1,59 @@
+{
+ "site": "https://www.ceylanogretmen.com",
+ "oyunlar": [
+  {
+   "id": "anetil", "slug": "anetil-kelime-cumle", "emoji": "🔤", "etiket": "Okuma-Yazma",
+   "baslik": "ANETİL Kelime ve Cümle Oyunu",
+   "aciklama": "1. sınıf ilk okuma-yazma oyunu: A, N, E, T, İ, L harfleriyle kelime ve cümleleri dinle, resmine bak, doğru yazılanı seç. Ücretsiz, tarayıcıda oynanır.",
+   "giris": "Birinci ses grubunun (A, N, E, T, İ, L) harfleriyle yazılmış kelime ve cümleleri tanıma oyunu. Çocuk kelimeyi ya da cümleyi dinler, resmine bakar ve doğru yazılanı seçer.",
+   "ogretir": ["A, N, E, T, İ, L harfleriyle yazılmış kelimeleri tanıma", "Dinlediği cümleyi yazılı biçimiyle eşleştirme", "Küçük ve büyük harfleri birlikte görme"],
+   "nasil": ["Kelime oyunu ya da cümle oyunu seçilir.", "Ses dinlenir, resme bakılır.", "Doğru yazılan kelime ya da cümle seçilir; yanlışta yeniden denenir."],
+   "kaynak": null
+  },
+  {
+   "id": "a-harfi", "slug": "a-harfi-avi", "emoji": "🔎", "etiket": "Harf Bulma",
+   "baslik": "A Harfi Avı",
+   "aciklama": "1. sınıf harf bulma oyunu: tahtadaki büyük A ve küçük a harflerini bul, 50 doğru harfe ulaş. Okula yeni başlayan çocuklar için ücretsiz eğitici oyun.",
+   "giris": "Harflerin arasından büyük A ve küçük a harflerini bulma oyunu. Çocuk tahtaya dağılmış harflerin içinden doğru olanlara dokunur ve 50 doğru harfe ulaşmaya çalışır.",
+   "ogretir": ["A harfini öteki harflerden ayırt etme", "Büyük A ile küçük a'yı tanıma", "Dikkat ve görsel tarama"],
+   "nasil": ["Tahtadaki A ve a harflerine dokunulur.", "Doğru harf sayacı ilerler.", "50 doğru harfte oyun tamamlanır."],
+   "kaynak": "../dersler/a-harfi-bulma-oyunu.html"
+  },
+  {
+   "id": "n-harfi", "slug": "n-harfi-akvaryumu", "emoji": "🐠", "etiket": "Harf Bulma",
+   "baslik": "N Harfi Akvaryumu",
+   "aciklama": "1. sınıf N harfi oyunu: oltayı akvaryuma indir, üstünde büyük N ve küçük n yazan balıkları yakala. Sesli, renkli, ücretsiz eğitici oyun.",
+   "giris": "Rengarenk bir akvaryumda harfli balıklar yüzer. Çocuk oltayı suya indirip üstünde N ya da n yazan balıkları yakalar; başka harfli balıklar suya geri düşer.",
+   "ogretir": ["N harfini benzer harflerden (M, U, H, V, Z) ayırt etme", "Büyük N ile küçük n'yi tanıma", "El-göz koordinasyonu"],
+   "nasil": ["Ekrana basılı tutunca kanca suya iner.", "Parmak kanca balığın üstündeyken bırakılır.", "15 büyük N ve 15 küçük n yakalanınca oyun biter."],
+   "kaynak": "../n-harfi-akvaryum/index.html"
+  },
+  {
+   "id": "hece", "slug": "sihirbazin-sapkasi", "emoji": "🎩", "etiket": "Hece Okuma",
+   "baslik": "Sihirbazın Şapkası – Hece Okuma",
+   "aciklama": "1. sınıf hece okuma oyunu: sihirbazın şapkasından çıkan heceleri ve basit kelimeleri birlikte oku. Öğretmenin seçtiği harflerle kendiliğinden hece listesi oluşur.",
+   "giris": "Sihirbaz şapkasından hece kartları çıkarır; sınıfça okunur ve sıradaki karta geçilir. Öğretmen öğrenilen harfleri seçer, heceler ve basit kelimeler kendiliğinden oluşur.",
+   "ogretir": ["Öğrenilen harflerle hece okuma", "Heceleri birleştirip kelime okuma", "1 ve 2 sayılarını tanıma"],
+   "nasil": ["Öğretmen öğrenilen harfleri seçer.", "Sihirbaz şapkadan bir kart çıkarır, hece okunur.", "\"Okudum, Sıradaki\" ile yeni karta geçilir."],
+   "kaynak": "../hece-sihirbaz/index.html"
+  },
+  {
+   "id": "balon", "slug": "sayiyi-vur-balon-avi", "emoji": "🎈", "etiket": "Matematik",
+   "baslik": "Sayıyı Vur! Balon Avı (1–20)",
+   "aciklama": "1. sınıf sayı oyunu: leyleklerin taşıdığı balonlardan ekranda yazan sayıyı okla vur, 1'den 20'ye kadar bütün sayıları sırayla bul. Ücretsiz eğitici oyun.",
+   "giris": "Leylekler içinde sayı yazan balonlar taşır. Çocuk oku geri çekip bırakarak üstte yazan sayıyı taşıyan balonu vurur; 1'den 20'ye kadar sayılar sırayla ilerler.",
+   "ogretir": ["1'den 20'ye kadar sayıları tanıma", "Sayıları sırayla izleme", "Hedefe odaklanma ve el-göz koordinasyonu"],
+   "nasil": ["Üstte vurulacak sayı yazar.", "Ok geri çekilir, nişan alınır, bırakılır.", "Doğru sayı vurulunca sıradaki sayıya geçilir."],
+   "kaynak": "../dersler/1i-vur-balon-avi.html"
+  },
+  {
+   "id": "hece-balon", "slug": "hece-balonlari", "emoji": "🤠", "etiket": "Okuma-Yazma",
+   "baslik": "Hece Balonları – ANETİL ve OKURIM",
+   "aciklama": "1. sınıf hece oyunu: kovboyla gökten inen hece balonlarını sırayla vur, eksik kelimeyi bul, cümleyi tamamla. ANETİL ve OKURIM harfleriyle ücretsiz oyun.",
+   "giris": "Gökyüzünden hece yazılı balonlar iner. Kovboy, dokunulan balona oyuncak okunu atar. Üstteki cümlede bir kelime eksiktir; çocuk o kelimenin hecelerini sırayla vurarak cümleyi tamamlar.",
+   "ogretir": ["ANETİL (1. ses grubu) ve OKURIM (2. ses grubu) harfleriyle hece okuma", "Heceleri doğru sırayla birleştirip kelime oluşturma", "Kelimeyi cümle içinde okuma"],
+   "nasil": ["Bölüm (ANETİL, OKURIM, karışık) ve küçük ya da büyük harf seçilir.", "Cümledeki eksik kelimenin ilk hecesini taşıyan balona dokunulur.", "Heceler sırayla vurulunca kelime ve cümle okunur, sıradaki cümleye geçilir."],
+   "kaynak": "../hece-balon/index.html"
+  }
+ ]
+}
