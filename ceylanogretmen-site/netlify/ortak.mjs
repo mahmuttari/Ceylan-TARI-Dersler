@@ -3,7 +3,7 @@ import { getStore } from '@netlify/blobs';
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const DEPO = 'site-ayarlari';
-export const OYUNLAR = ['anetil', 'a-harfi', 'n-harfi', 'hece', 'balon'];
+export const OYUNLAR = ['anetil', 'a-harfi', 'n-harfi', 'hece', 'balon', 'hece-balon'];
 export const OTURUM_SURESI_SN = 7 * 24 * 3600;      // panelde oturum 7 gün açık kalır
 const COOKIE = 'oturum';
 
