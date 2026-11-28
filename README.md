@@ -56,8 +56,8 @@ Leylekler içinde sayı yazan balonlar taşır; öğrenci oku geri çekip bırak
 - Oyun başında "1'den 20'ye kadar sayıları vur!" kartı çıkar ve bu cümle
   seslendirilir (ElevenLabs, "Deniz - Warm Turkish Storyteller" sesi, `eleven_v4_turbo`;
   kayıt dosyanın içine gömülüdür). Başlangıç sayısı değiştirilirse kart "5'ten 20'ye…" der, ses çalmaz.
-- Hedef sayılar 1-20 arasında karışık sırayla gelir (her sayı bir kez); hedef vurulunca uyarı
-  çıkmadan kuyruktaki sıradaki sayıya geçilir. Üst şerit kaçıncı sayıda olunduğunu gösterir.
+- Hedef sayılar sırayla gelir (1, 2, 3 … 20) ve üst şeritte gösterilir; balonlardaki sayılar
+  karışıktır. Hedef vurulunca uyarı çıkmadan sıradaki sayıya geçilir.
 - Leylek gövdesi ve ayrı kanat görseli, balon, ok ve güneşli arka plan ChatGPT hesabıyla
   Codex'in görsel üretimiyle çizildi; kanat omuz noktasından sürekli hareketle (açı + dikey ölçek,
   sinüs) çırpar, kare kare değildir. Görseller WebP olarak dosyaya gömülüdür. Balonlar tek bir gri görselden

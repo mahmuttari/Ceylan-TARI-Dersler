@@ -252,7 +252,7 @@ button{font:inherit;color:inherit}
     <p><b>Sınıf Öğretmeni Ceylan&nbsp;Tarı</b></p>
     <p>Leylekler balon taşıyor. Yukarıda yazan sayıyı taşıyan balonları vur!</p>
     <p>Oku <b>geri çek</b>, nişan al ve <b>bırak</b>. 🎯</p>
-    <p>Sayılar <b>karışık</b> gelir; her seferinde yukarıda yazan sayıyı vur. <b>1</b>'den <b>20</b>'ye kadar hepsini bul!</p>
+    <p>Sayıları <b>sırayla</b> vur: önce <b>1</b>, sonra <b>2</b>, sonra <b>3</b>… <b>20</b>'ye kadar. Vurman gereken sayı yukarıda yazar.</p>
     <p class="pick">Başlangıç sayısı: <button class="pick-btn" id="minusBtn" type="button" aria-label="Azalt">−</button><b id="startNum">1</b><button class="pick-btn" id="plusBtn" type="button" aria-label="Artır">+</button></p>
     <button class="start-btn" type="button">🚀 Oyunu Başlat</button>
     <p class="note">Başlat düğmesine dokunduğunda oyun sesleri de etkinleşir.</p>
@@ -300,10 +300,9 @@ const startScreen=document.getElementById("startScreen"), resultScreen=document.
 let W=0,H=0,DPR=1;
 let storks=[],arrows=[],parts=[],floats=[],clouds=[],stars=[],flowers=[];
 let target=1,startTarget=1,hits=0,transition=false,levelTimer=0;
-let queue=[],qi=0;                       // karışık sırayla sorulacak sayılar ve sıradaki konum
+let queue=[],qi=0;                       // hedef sayılar sırayla (1,2,3…20); balonlardaki sayılar karışıktır
 function buildQueue(){
   queue=[];for(let n=startTarget;n<=LAST;n++)queue.push(n);
-  for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]];}
   qi=0;target=queue[0];
 }
 let good=0,bad=0,running=false,started=false,finished=false,time=0,spawnIn=0,reload=0,lastColor=-1,shots=0,forceOne=false;
