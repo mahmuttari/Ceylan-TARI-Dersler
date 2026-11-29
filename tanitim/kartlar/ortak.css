@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap');
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:'Nunito','Segoe UI',Arial,sans-serif;color:#1e293b;background:linear-gradient(135deg,#e0f2fe 0%,#eef2ff 50%,#fef3c7 100%)}
+.sahne{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+@keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes yuksel{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sallan{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes suz{0%{transform:translateY(0)}50%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+.balon{position:absolute;font-size:64px;animation:suz 3s ease-in-out infinite}

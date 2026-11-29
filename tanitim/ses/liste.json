@@ -1,0 +1,42 @@
+{
+ "0_giris": {
+  "metin": "Ceylan Öğretmen'in dijital sınıfına hoş geldiniz!",
+  "duyulan": "Ceylan öğretmenin dijital sınıfına hoş geldiniz.",
+  "sure": 3.16
+ },
+ "1_anetil": {
+  "metin": "Anetil oyununda kelimeyi dinle, resme bak, doğru yazılanı seç.",
+  "duyulan": "Anetil oyununda kelimeyi dinle, resme bak, doğru yazılanı seç.",
+  "sure": 5.07
+ },
+ "2_a-harfi": {
+  "metin": "A Harfi Avı'nda tahtadaki A harflerini bul!",
+  "duyulan": "A harfi avında tahtadaki A harflerini bul.",
+  "sure": 3.55
+ },
+ "3_n-harfi": {
+  "metin": "N Harfi Akvaryumu'nda oltayı indir, N yazan balıkları yakala.",
+  "duyulan": "N harfi akvaryumunda oltayı indir. N yazan balıkları yakala.",
+  "sure": 4.52
+ },
+ "4_hece": {
+  "metin": "Sihirbazın Şapkası'ndan çıkan heceleri sınıfça birlikte oku.",
+  "duyulan": "Sihirbazın şapkasından çıkan heceleri sınıfça birlikte oku.",
+  "sure": 4.21
+ },
+ "5_balon": {
+  "metin": "Sayıyı Vur'da leyleklerin taşıdığı balonları sırayla vur!",
+  "duyulan": "\"Sayıyı Vur\"da leyleklerin taşıdığı balonları sırayla vur.",
+  "sure": 4.13
+ },
+ "6_hece-balon": {
+  "metin": "Hece Balonları'nda kovboyla heceleri vur, cümleyi tamamla.",
+  "duyulan": "Hece balonlarında kovboyla heceleri vur, cümleyi tamamla.",
+  "sure": 4.13
+ },
+ "7_kapanis": {
+  "metin": "Hepsi ücretsiz, kayıt yok. Telefonda, tablette, bilgisayarda. Ceylanöğretmen nokta com!",
+  "duyulan": "Hepsi ücretsiz. Kayıt yok. Telefonda, tablette, bilgisayarda. Ceylanogretmen.com.",
+  "sure": 6.92
+ }
+}
