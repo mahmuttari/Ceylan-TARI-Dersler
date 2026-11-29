@@ -232,15 +232,3 @@ SENARYO['balon'] = {
     }
   },
 };
-      const uc = q => { const dist = q.p * q.pull; return { x: S.x - Math.cos(q.th) * dist, y: S.y - Math.sin(q.th) * dist }; };
-      await p.mouse.move(S.x, S.y, { steps: 8 }); await p.mouse.down();
-      let e = uc(n); await p.mouse.move(e.x, e.y, { steps: 14 });
-      const n2 = await p.evaluate(q => window.__nisan(0.06, q), { p: n.p, th: n.th });      // bırakmadan hemen önce son düzeltme
-      if (n2) { n = n2; e = uc(n); await p.mouse.move(e.x, e.y, { steps: 2 }); }
-      await p.mouse.up();
-      await bekle(p, n.ucus * 1000 + 350);
-      await p.waitForFunction(h => target !== h || finished, sim.hedef, { timeout: 1500 }).catch(() => {});
-      await bekle(p, 250);
-    }
-  },
-};
