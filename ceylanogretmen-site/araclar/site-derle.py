@@ -39,9 +39,9 @@ SAYFA = '''<!DOCTYPE html>
 <title>{baslik} | Ceylan Öğretmen – 1. Sınıf Eğitici Oyun</title>
 <meta name="description" content="{aciklama}">
 <link rel="canonical" href="{adres}">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/simge/simge-192.png" type="image/png">
-<link rel="apple-touch-icon" href="/simge/simge-180.png">
+<link rel="icon" href="/simge/ogretmen.ico" sizes="any">
+<link rel="icon" href="/simge/ogretmen-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/simge/ogretmen-180.png">
 <meta name="theme-color" content="#e0f2fe">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
