@@ -2,6 +2,7 @@
 """Hece Balonları: kaynak/ klasöründen tek dosyalık hece-balon/index.html üretir.
 
 Gömülenler: kaynak/sablon.html, kaynak/icerik.json, kaynak/gorsel/*.webp ve olcu.json, kaynak/ses/*.mp3,
+kaynak/ses-efekt/*.mp3 (at kişnemesi),
 okul yazı tipi (dersler/1i-vur-balon-avi.html içindeki OkulHarf), alkış kaydı (n-harfi-akvaryum içindeki
 kamu malı "Clapping hurray"). Önce içerik denetimi (araclar/denetle.py) çalışır; hata varsa derlenmez.
 
@@ -27,7 +28,8 @@ def main():
     icerik = json.loads((K / 'icerik.json').read_text(encoding='utf-8'))
     olcu = json.loads((K / 'gorsel' / 'olcu.json').read_text(encoding='utf-8'))
     dosyalar = {'arka': 'arka', 'balon': 'balon', 'ok': 'ok', 'okcuHazir': 'okcu-hazir', 'okcuGer1': 'okcu-ger1',
-                'okcuGer2': 'okcu-ger2', 'okcuBirak': 'okcu-birak', 'okcuOn': 'okcu-on'}
+                'okcuGer2': 'okcu-ger2', 'okcuBirak': 'okcu-birak', 'okcuOn': 'okcu-on',
+                'atDur': 'at-dur', 'atSahlan': 'at-sahlan'}
     gorsel = {ad: 'data:image/webp;base64,' + b64(K / 'gorsel' / f'{dosya}.webp') for ad, dosya in dosyalar.items()}
 
     liste = json.loads((K / 'ses' / 'liste.json').read_text(encoding='utf-8'))
@@ -40,6 +42,8 @@ def main():
                   'y_okurim': 'İkinci bölüm: Okurım harfleri!', 'y_karisik': 'Karışık bölüm: iki grup birlikte!',
                   'y_bitis': 'Tebrikler! Bütün cümleleri tamamladın.'})
     cihaz = sorted(k for k in metin if k not in ses)
+    # Ses efektleri (konuşma değil): at kişnemesi, araclar/kisneme.py sentezler
+    efekt_ses = {p.stem: b64(p) for p in sorted((K / 'ses-efekt').glob('*.mp3'))}
 
     balon = (DEPO / 'dersler' / '1i-vur-balon-avi.html').read_text(encoding='utf-8')
     m = re.search(r'var F=(\[\[.*?\]\]);', balon, re.S)
@@ -50,7 +54,7 @@ def main():
 
     veri = {
         'icerik': icerik, 'gorsel': gorsel,
-        'okcu': olcu['okcu'],
+        'okcu': olcu['okcu'], 'at': olcu['at'], 'efektSes': efekt_ses,
         'balonGovde': olcu['balonGovde'], 'okOran': olcu['okOran'],
         'ses': ses, 'metin': metin, 'alkis': alkis, 'font': font,
     }
