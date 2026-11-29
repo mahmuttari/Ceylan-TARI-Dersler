@@ -6,7 +6,8 @@ export const SENARYO = {};
 
 // Hece Balonları: oyunun sınama kancasıyla (window.__oyun) doğru balonları hedefleyerek oynar.
 SENARYO['hece-balon'] = {
-  hazirla: async p => { await p.click('#baslaBtn'); await p.waitForFunction(() => __oyun.durum.oge, null, { timeout: 20000 }); await p.waitForTimeout(800); },
+  // oyun sesi kapalı: seslendirme beklemeleri olmadan daha hızlı ilerler (videoda oyunun sesi kullanılmıyor)
+  hazirla: async p => { await p.evaluate(() => document.getElementById('sesBtn').click()); await p.click('#baslaBtn'); await p.waitForFunction(() => __oyun.durum.oge, null, { timeout: 20000 }); await p.waitForTimeout(800); },
   oyna: async (p, ms) => {
     const t0 = Date.now(); const kr = await p.evaluate(() => { const r = document.getElementById('cv').getBoundingClientRect(); return { x: r.left, y: r.top }; });
     while (Date.now() - t0 < ms - 1500) {
@@ -232,3 +233,12 @@ SENARYO['balon'] = {
     }
   },
 };
+
+// Sayıyı Vur videoda oyun sesiyle girer: önce tanıtım cümlesi (≈4 sn) söylenirken okçu bekler, sonra vuruşlar başlar.
+// Sesler kaydedilmez; kaydet.mjs oyunun playSound çağrılarını zamanlarıyla yazar (klipler/balon.sesler.json),
+// birlestir.py aynı kayıtları o anlara koyar.
+{
+  const asil = SENARYO['balon'].oyna;
+  SENARYO['balon'].sesKaydi = true;
+  SENARYO['balon'].oyna = async (p, ms) => { await p.waitForTimeout(4300); await asil(p, ms - 4300); };
+}

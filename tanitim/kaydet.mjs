@@ -17,6 +17,9 @@ const hata = []; p.on('pageerror', e => hata.push(e.message));
 await p.goto('http://127.0.0.1:8765/' + (sen.adres || `oyunlar/${id}.html`));
 await p.waitForTimeout(1200);
 if (sen.hazirla) await sen.hazirla(p);              // kayda girmeyen hazırlık (başlat düğmesi vb.)
+// Oyunun çaldığı kayıtlı sesleri (playSound çağrıları) duvar saatiyle yaz; ses kapalı olsa da çağrı kaydedilir
+if (sen.sesKaydi) await p.evaluate(() => { window.__sesler = []; const asil = window.playSound;
+  window.playSound = function (ad, r) { window.__sesler.push([Date.now() / 1000, ad]); return asil.apply(this, arguments); }; });
 
 const cdp = await p.context().newCDPSession(p);
 const kareler = [];
@@ -31,6 +34,7 @@ const t0 = Date.now();
 await Promise.race([sen.oyna(p, sure * 1000), new Promise(r => setTimeout(r, sure * 1000 + 3000))]);
 const kalan = sure * 1000 - (Date.now() - t0); if (kalan > 0) await p.waitForTimeout(kalan);
 await cdp.send('Page.stopScreencast'); await p.waitForTimeout(300);
+const sesler = sen.sesKaydi ? await p.evaluate(() => window.__sesler) : null;
 await b.close();
 
 // ffmpeg concat: her kare kendi süresiyle -> sabit 30 kare/sn, tam "sure" saniye
@@ -43,5 +47,6 @@ writeFileSync(gec + 'liste.txt', liste);
 const cikis = KOK + 'klipler/' + id + '.mp4';
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', gec + 'liste.txt', '-vf', 'scale=1920:1080:flags=lanczos,fps=30,format=yuv420p',
   '-t', String(sure), '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', cikis]);
+if (sesler) writeFileSync(KOK + 'klipler/' + id + '.sesler.json', JSON.stringify(sesler.map(([t, ad]) => [+(t - kareler[0]).toFixed(3), ad]).filter(([t]) => t >= 0 && t < sure)));
 rmSync(gec, { recursive: true, force: true });
 console.log(`${id}: ${kareler.length} kare (${(kareler.length / sure).toFixed(1)}/sn) -> ${cikis}; hata: ${hata.length ? hata.join(' | ') : 'yok'}`);
