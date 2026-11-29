@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""At kişnemesi: kayıt değil, sentez (lisans gerekmez). Çocuklar için çizgi film tadında, tatlı bir "hi-hi-hi-hiii".
+"""YEDEK — oyunda artık öğretmenin verdiği gerçek kayıt kullanılıyor (README). Bu betik çalıştırılırsa
+kaynak/ses-efekt/kisneme.mp3 üzerine yazar.
+
+At kişnemesi: kayıt değil, sentez (lisans gerekmez). Çocuklar için çizgi film tadında, tatlı bir "hi-hi-hi-hiii".
 
 Yapı: ayrı ayrı duyulan, perdesi basamak basamak inen kısa "hi" heceleri (her biri hafif titreşimli ve sonunda
 aşağı kayar), yuvarlak tını (az harmonik, 1-2 kHz civarında yumuşak formant), en sonda kısa, sevimli bir

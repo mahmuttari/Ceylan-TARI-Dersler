@@ -2,7 +2,7 @@
 """Hece Balonları: kaynak/ klasöründen tek dosyalık hece-balon/index.html üretir.
 
 Gömülenler: kaynak/sablon.html, kaynak/icerik.json, kaynak/gorsel/*.webp ve olcu.json, kaynak/ses/*.mp3,
-kaynak/ses-efekt/*.mp3 (at kişnemesi),
+kaynak/ses-efekt/*.mp3 (at kişnemesi kaydı),
 okul yazı tipi (dersler/1i-vur-balon-avi.html içindeki OkulHarf), alkış kaydı (n-harfi-akvaryum içindeki
 kamu malı "Clapping hurray"). Önce içerik denetimi (araclar/denetle.py) çalışır; hata varsa derlenmez.
 
@@ -42,7 +42,7 @@ def main():
                   'y_okurim': 'İkinci bölüm: Okurım harfleri!', 'y_karisik': 'Karışık bölüm: iki grup birlikte!',
                   'y_bitis': 'Tebrikler! Bütün cümleleri tamamladın.'})
     cihaz = sorted(k for k in metin if k not in ses)
-    # Ses efektleri (konuşma değil): at kişnemesi, araclar/kisneme.py sentezler
+    # Ses efektleri (konuşma değil): at kişnemesi (öğretmenin verdiği kayıt; kaynağı kaynak/ses-efekt-kaynak/)
     efekt_ses = {p.stem: b64(p) for p in sorted((K / 'ses-efekt').glob('*.mp3'))}
 
     balon = (DEPO / 'dersler' / '1i-vur-balon-avi.html').read_text(encoding='utf-8')

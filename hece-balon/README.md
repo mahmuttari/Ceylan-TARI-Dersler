@@ -30,12 +30,12 @@
 | `kaynak/sablon.html` | Oyunun kodu (HTML + CSS + JS); veri `/*__VERI__*/` yerine gömülür |
 | `kaynak/icerik.json` | 2 bölüm × 12 cümle: cümle, eksik kelime, heceler, çeldirici heceler, zorluk; sesli yönergeler |
 | `kaynak/gorsel/` | Okçu kareleri (hazır, düz gerili, yukarı gerili, bırakmış, önden el sallayan), arka plan, balon (renklendirilmek üzere gri), ok; `olcu.json` vantuz noktaları, ok açıları ve oranlar |
-| `kaynak/ses-efekt/` | `kisneme.mp3` (sentez, `araclar/kisneme.py`) |
+| `kaynak/ses-efekt/` | `kisneme.mp3` (kayıttan işlenmiş; özgünü `kaynak/ses-efekt-kaynak/`) |
 | `kaynak/ses/` | Seslendirmeler (`c_*` cümle, `k_*` kelime, `y_*` yönerge) ve `liste.json` (metin, duyulan, doğrulama) |
 | `araclar/denetle.py` | İçerik denetimi: harf kısıtı, heceleme, çeldiriciler, sıra |
 | `araclar/huhu-sesleri.py` | Huhu Yolu'ndaki hazır ElevenLabs kayıtlarını alır |
 | `araclar/seslendir.py` | Eksik kayıtları ElevenLabs (Deniz) ile üretir, konuşma tanımayla doğrular; kredi yetmezse harcamadan durur |
-| `araclar/kisneme.py` | At kişnemesini sentezler (kayıt değil; lisans gerekmez) |
+| `araclar/kisneme.py` | Sentez kişneme (yedek; çalıştırılırsa kaydın üzerine yazar) |
 | `araclar/derle.py` | Hepsini tek dosyaya (`index.html`) gömer |
 | `index.html` | Derlenmiş oyun (elle düzenlenmez) |
 
@@ -52,9 +52,9 @@
   Cümleler ve kalan sözler ElevenLabs kredisi yenilenene (5 Aralık 2026) kadar cihazın Türkçe sesiyle
   (Google / Apple) okunur; `araclar/seslendir.py` o gün hepsini Deniz sesiyle üretip yerine koyar.
   Evren (voxcpm2) denendi, Türkçe telaffuzu yetersiz bulunduğu için kullanılmıyor. Heceler tek başına okunmaz;
-  doğru hece neşeli bir çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. At kişnemesi sentezdir:
-  çizgi film tadında, perdesi basamak basamak inen tatlı bir "hi-hi-hi-hiii" ve sonunda kısa dudak pırpırı
-  (`araclar/kisneme.py`; üç çeşidi var: `--hepsi KLASÖR`, oyundaki `a`). Alkış:
+  doğru hece neşeli bir çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. At kişnemesi gerçek kayıttır (Ceylan Öğretmen'in verdiği;
+  özgün dosya `kaynak/ses-efekt-kaynak/kisneme-kayit.m4a`). Baştaki sessizlik kırpıldı, sonu yumuşatıldı, ses
+  −1 dB tepeye yükseltildi. `araclar/kisneme.py` sentez yedeğidir, kullanılmıyor. Alkış:
   Wikimedia Commons "Clapping hurray.ogg" (kamu malı, N Harfi Akvaryumu'ndan).
 - **Yazı tipi:** OkulHarf (Quicksand / SIL OFL 1.1'den türetilmiş, dik temel harf "a"), Balon Avı'ndan.
 

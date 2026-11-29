@@ -285,10 +285,10 @@ var Ses=(function(){
     if(!acik||kisnemeBitis-Date.now()>300)return;var c=baglam();if(!c)return;   // biri sürerken ikincisi üstüne binmez
     yukle("kisneme").then(function(b){
       if(!b||!acik)return;
-      var s=c.createBufferSource(),g=c.createGain();g.gain.value=.55;s.buffer=b;s.connect(g);g.connect(ana);s.start(0);
+      var s=c.createBufferSource(),g=c.createGain();g.gain.value=.7;s.buffer=b;s.connect(g);g.connect(ana);s.start(0);
       kisnemeBitis=Date.now()+b.duration*1000;
     });
-    kisnemeBitis=Math.max(kisnemeBitis,Date.now()+1450);
+    kisnemeBitis=Math.max(kisnemeBitis,Date.now()+1900);
   }
   function kisnemeKalan(){return Math.max(0,kisnemeBitis-Date.now());}
   var alkis=null;
