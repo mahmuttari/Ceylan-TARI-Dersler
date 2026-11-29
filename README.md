@@ -1,6 +1,6 @@
 # Ceylan-TARI-Dersler
 
-1/C Sınıf Öğretmeni Ceylan Tarı'nın sınıf etkinlikleri.
+Sınıf Öğretmeni Ceylan Tarı'nın sınıf etkinlikleri.
 
 ## Dersler
 
