@@ -10,7 +10,7 @@ Sınıf Öğretmeni Ceylan Tarı'nın sınıf etkinlikleri.
 | 🐠 N Harfi Akvaryumu | N / n harfini tanıma, büyük–küçük harf ayrımı | [n-harfi-akvaryum/index.html](n-harfi-akvaryum/index.html) |
 | 🎩 Sihirbazın Şapkası | Öğrenilen harflerle hece okuma, 1 ve 2 sayıları | [hece-sihirbaz/index.html](hece-sihirbaz/index.html) |
 | 🏹 Sayıyı Vur! Balon Avı | 1'den 20'ye kadar sayıları tanıma | [dersler/1i-vur-balon-avi.html](dersler/1i-vur-balon-avi.html) |
-| 🤠 Hece Balonları | ANETİL / OKURIM harfleriyle hece okuma, cümle tamamlama | [hece-balon/index.html](hece-balon/index.html) |
+| 🤠 Anetil-Okurım (hece balonları) | ANETİL / OKURIM harfleriyle hece okuma, cümle tamamlama | [hece-balon/index.html](hece-balon/index.html) |
 
 Her ders tek bir HTML dosyasıdır; yazı tipi ve sesler dosyanın içine gömülüdür, internet olmadan da çalışır.
 Ana sayfa (`index.html`) tüm dersleri listeler.
@@ -70,7 +70,7 @@ Leylekler içinde sayı yazan balonlar taşır; öğrenci oku geri çekip bırak
 - 20 de vurulunca "Tebrikler" ekranı gelir. Giriş ekranındaki
   "Başlangıç sayısı" ile oyun istenen sayıdan başlatılabilir.
 
-### Hece Balonları (ANETİL / OKURIM)
+### Anetil-Okurım (hece balonları)
 
 Gökyüzünden hece yazılı balonlar iner; ekranın önünde sırtı dönük bir kovboy çocuk, dokunulan yere ok
 atar. Üstteki cümlede bir kelime eksiktir; çocuk o kelimenin hecelerini sırayla vurarak cümleyi tamamlar.

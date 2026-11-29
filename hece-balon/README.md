@@ -1,4 +1,4 @@
-# 🤠 Hece Balonları (ANETİL / OKURIM)
+# 🤠 Anetil-Okurım (hece balonları)
 
 1. sınıf ilk okuma-yazma oyunu (Türkiye Yüzyılı Maarif Modeli ses grupları: 1. grup **A N E T İ L**,
 2. grup **O K U R I M**).
