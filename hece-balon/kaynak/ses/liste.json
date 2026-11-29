@@ -114,39 +114,27 @@
   "gecti": true
  },
  "y_dogru_1": {
-  "hedef": "Harika!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
-  "okunan": "Harika!",
+  "hedef": "Aferin sana, aferin!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Aferin sana, aferin!",
   "gecti": true
  },
  "y_dogru_2": {
-  "hedef": "Çok güzel!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
-  "okunan": "Çok güzel!",
+  "hedef": "Sen bir harikasın!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Sen bir harikasın!",
   "gecti": true
  },
  "y_dogru_3": {
-  "hedef": "Tam isabet!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
-  "okunan": "Tam isabet!",
-  "gecti": true
- },
- "y_dogru_4": {
   "hedef": "Bravo!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
   "okunan": "Bravo!",
   "gecti": true
  },
- "y_dogru_5": {
-  "hedef": "Süpersin!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
-  "okunan": "Süpersin!",
-  "gecti": true
- },
- "y_dogru_6": {
-  "hedef": "Aferin sana!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
-  "okunan": "Aferin sana!",
+ "y_dogru_4": {
+  "hedef": "Yapabileceğini biliyordun!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Yapabileceğini biliyordun!",
   "gecti": true
  },
  "y_yanlis_1": {
@@ -159,18 +147,6 @@
   "hedef": "Bir daha dene, yapabilirsin!",
   "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
   "okunan": "Bir daha dene, yapabilirsin!",
-  "gecti": true
- },
- "y_yasasin": {
-  "hedef": "Yaşasın!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
-  "okunan": "Yaşasın!",
-  "gecti": true
- },
- "y_bitis_tam": {
-  "hedef": "Tebrikler, bütün heceleri eksiksiz ve tertemiz tamamladın!",
-  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
-  "okunan": "Tebrikler, bütün heceleri eksiksiz ve tertemiz tamamladın!",
   "gecti": true
  },
  "c_b1_01": {
@@ -435,6 +411,18 @@
   "okunan": "Karışık bölüm: iki grup birlikte!",
   "duyulan": "Karışık bölüm. İki grup birlikte.",
   "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_tebrikler": {
+  "hedef": "Tebrikler!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Tebrikler!",
+  "gecti": true
+ },
+ "y_caliskan": {
+  "hedef": "Sen çok çalışkan bir öğrencisin.",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Sen çok çalışkan bir öğrencisin.",
   "gecti": true
  }
 }

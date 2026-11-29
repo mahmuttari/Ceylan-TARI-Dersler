@@ -21,7 +21,8 @@
 - ⬅ Geri tuşu (ya da Esc) oyunu durdurup bölüm seçimine döner; bölüm seçimindeki "⬅ Oyunlar" sitede oyun
   listesine, tek başına açıldığında ders listesine götürür.
 - 🔊 düğmesi cümleyi okur. Giriş ekranında bölüm (ANETİL, OKURIM, KARIŞIK) ve küçük / BÜYÜK harf seçilir.
-- Her bölümde 12 cümle; bitince yıldızlı "Tebrikler" ekranı, alkış ve sesli kutlama.
+- Her bölümde 12 cümle; bitince yıldızlı "Tebrikler" ekranı. Öğretmenin sesiyle "Tebrikler!", ardından "Sen çok
+  çalışkan bir öğrencisin." söylenir, en sonda kalabalık alkış gelir.
 
 ## Kaynaklar
 
@@ -48,16 +49,19 @@
   arka plan; balon ve ok Balon Avı'ndan).
   Okçu, Codex'e oyuncak okçuluk seti olarak tarif edildi; 40° karesini üretmedi, o açı gövde yatışıyla kapatılır.
 - **Sesler:** ElevenLabs "Deniz - Warm Turkish Storyteller" sesi (Huhu Yolu ve Balon Avı ile aynı ses).
-  19 kelime ve övgü/teşvik sözleri Huhu Yolu'nun hazır kayıtlarından alındı (`araclar/huhu-sesleri.py`); bütün
-  cümleler, kalan 5 kelime ve bölüm yönergeleri 29 Kasım 2026'da ElevenLabs'te üretildi (`araclar/seslendir.py`,
-  her kayıt konuşma tanımayla doğrulandı). Tebrik sözleri ElevenLabs'te üretilmez: Ceylan Öğretmen kendi
-  kayıtlarını verecek; o zamana kadar bitiş sözü cihazın Türkçe sesiyle okunur. "Okurım" sözünü konuşma tanıma
-  "okurum" diye yazıyor (gerçek kelimeye düzeltiyor); son ünlünün ikinci formantı ölçülerek "ı" okunduğu
-  doğrulandı. Evren (voxcpm2) denendi, Türkçe telaffuzu yetersiz bulunduğu için kullanılmıyor. Heceler tek başına okunmaz;
+  19 kelime Huhu Yolu'nun hazır kayıtlarından alındı (`araclar/huhu-sesleri.py`); bütün cümleler, kalan 5 kelime ve
+  bölüm yönergeleri 29 Kasım 2026'da ElevenLabs'te üretildi (`araclar/seslendir.py`, her kayıt konuşma tanımayla
+  doğrulandı). "Okurım" sözünü konuşma tanıma "okurum" diye yazıyor; son ünlünün ikinci formantı ölçülerek "ı"
+  okunduğu doğrulandı.
+- **Tebrikler ve alkış: Ceylan Öğretmen'in kendi sesi** (`araclar/ogretmen-sesleri.py`; özgünler
+  `kaynak/ses-kaynak/ogretmen/`). Kelime aralarında rastgele: "Aferin sana, aferin!", "Sen bir harikasın!",
+  "Bravo!", "Yapabileceğini biliyordun!". Bitişte "Tebrikler!" + "Sen çok çalışkan bir öğrencisin.". Kayıtların
+  baştaki/sondaki sessizliği kırpıldı, hepsi aynı yüksekliğe getirildi. Kalabalık alkış, öğretmenin tek alkış
+  kaydının 10 kez farklı hızda (0,80-1,22 kat), farklı gecikme, yükseklik ve sağ-sol konumla üst üste konmasıyla
+  türetildi. ElevenLabs'te tebrik üretilmez. Evren (voxcpm2) denendi, Türkçe telaffuzu yetersiz bulunduğu için kullanılmıyor. Heceler tek başına okunmaz;
   doğru hece neşeli bir çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. At kişnemesi gerçek kayıttır (Ceylan Öğretmen'in verdiği;
   özgün dosya `kaynak/ses-efekt-kaynak/kisneme-kayit.m4a`). Baştaki sessizlik kırpıldı, sonu yumuşatıldı, ses
-  −1 dB tepeye yükseltildi. `araclar/kisneme.py` sentez yedeğidir, kullanılmıyor. Alkış:
-  Wikimedia Commons "Clapping hurray.ogg" (kamu malı, N Harfi Akvaryumu'ndan).
+  −1 dB tepeye yükseltildi. `araclar/kisneme.py` sentez yedeğidir, kullanılmıyor. 
 - **Yazı tipi:** OkulHarf (Quicksand / SIL OFL 1.1'den türetilmiş, dik temel harf "a"), Balon Avı'ndan.
 
 ## Güncelleme

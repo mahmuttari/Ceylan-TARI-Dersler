@@ -16,12 +16,9 @@ KOK = Path(__file__).resolve().parent.parent
 SES = KOK / 'kaynak' / 'ses'
 
 # Yönergeler: oyunun anahtarı -> Huhu Yolu'ndaki kaydın metni (birebir)
+# Tebrikler artık Ceylan Öğretmen'in kendi kayıtları (araclar/ogretmen-sesleri.py); buradan alınmaz.
 YONERGE = {
-    'y_dogru_1': 'Harika!', 'y_dogru_2': 'Çok güzel!', 'y_dogru_3': 'Tam isabet!', 'y_dogru_4': 'Bravo!',
-    'y_dogru_5': 'Süpersin!', 'y_dogru_6': 'Aferin sana!',
     'y_yanlis_1': 'Hadi bir daha dene!', 'y_yanlis_2': 'Bir daha dene, yapabilirsin!',
-    'y_yasasin': 'Yaşasın!',
-    'y_bitis_tam': 'Tebrikler, bütün heceleri eksiksiz ve tertemiz tamamladın!',
 }
 
 

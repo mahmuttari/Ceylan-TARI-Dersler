@@ -490,7 +490,7 @@ function kelimeTamam(){
     bekle(Math.max(350,Ses.kisnemeKalan()+150)).then(function(){return Ses.soyle("k_"+oge.id);}).then(function(){return bekle(250);}).then(function(){return Ses.soyle("c_"+oge.id);})
       .then(function(){return bekle(Ses.acik?450:1600);}).then(function(){
         if(!calisiyor||oi!==no)return;
-        var ov=Object.keys(V.ses||{}).filter(function(k){return k.indexOf("y_dogru_")===0;});
+        var ov=Object.keys(V.ses||{}).filter(function(k){return k.indexOf("y_dogru_")===0;});   // öğretmenin tebrikleri
         if(ov.length&&oi<ogeler.length-1&&Math.random()<.5)return Ses.soyle(rastgele(ov)).then(function(){return bekle(300);});
       }).then(function(){
         if(!calisiyor||oi!==no)return;
@@ -658,6 +658,7 @@ function basla(){
   oge=null;kilit=true;$("cumle").hidden=true;ilerlemeYaz();$("sira").textContent=1;
   donus=1;donusHedef=1;donusBekle=0;bekleyenAtis=false;sahlan=-1;
   calisiyor=true;baslatDongu();boyutla();
+  Ses.onYukle(["y_tebrikler","y_caliskan"]);
   var acilis=["y_baslangic","y_"+(ayar.bolum==="hepsi"?"karisik":ayar.bolum)];Ses.onYukle(acilis.concat(["kisneme"]));
   mesaj("🤠 Hazır mısın? Balonlardaki heceleri sırayla vur, cümleyi tamamla!");
   var no=++acilisNo;
@@ -674,11 +675,12 @@ function bitir(){
     $("bitisYildiz").textContent="⭐".repeat(y)+"☆".repeat(5-y);
     $("bitisMetin").textContent=yanlisSay===0?"Hiç yanlış yapmadan bütün cümleleri tamamladın! 🌟":"Bütün cümleleri tamamladın! 👏";
     $("bitis").hidden=false;
-    Ses.alkis();konfeti(20);setTimeout(function(){konfeti(16);},400);
-    setTimeout(function(){
-      if(yanlisSay===0&&(V.ses||{}).y_bitis_tam)Ses.soyle("y_bitis_tam");
-      else Ses.soyle("y_yasasin").then(function(){return Ses.soyle("y_bitis");});
-    },900);
+    konfeti(20);setTimeout(function(){konfeti(16);},400);
+    // Öğretmenin sesi: "Tebrikler!" → "Sen çok çalışkan bir öğrencisin." → en sonda kalabalık alkış
+    var no=acilisNo;function surer(){return no===acilisNo&&!$("bitis").hidden;}   // "Yeniden oyna" ya da geri: zincir durur
+    bekle(700).then(function(){if(surer())return Ses.soyle("y_tebrikler");}).then(function(){return bekle(250);})
+      .then(function(){if(surer())return Ses.soyle("y_caliskan");}).then(function(){return bekle(200);})
+      .then(function(){if(surer()){Ses.alkis();konfeti(24);}});
   },700);
 }
 function konfeti(n){
@@ -721,7 +723,7 @@ $("geriBtn").addEventListener("click",geri);
 $("cikBtn").addEventListener("click",cik);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")geri();});
 $("baslaBtn").addEventListener("click",basla);
-$("tekrarBtn").addEventListener("click",function(){Ses.alkisDur();Ses.sustur();$("bitis").hidden=true;$("giris").hidden=false;});
+$("tekrarBtn").addEventListener("click",function(){acilisNo++;Ses.alkisDur();Ses.sustur();$("bitis").hidden=true;$("giris").hidden=false;});
 $("dinleBtn").addEventListener("click",function(){if(oge)Ses.soyle("c_"+oge.id);});
 $("sesBtn").addEventListener("click",function(){Ses.acik=!Ses.acik;this.textContent=Ses.acik?"🔊 Ses":"🔇 Ses";this.classList.toggle("on",Ses.acik);if(Ses.acik)Ses.kilitAc();});
 (function(){
@@ -747,7 +749,8 @@ window.__oyun={get durum(){return {calisiyor:calisiyor,oi:oi,hi:hi,oge:oge,kilit
   olcu:function(){var d=olcu(),v=atisNoktasi(d);return {fx:v.x,fy:v.y,hiz:Math.max(900,H*1.7),W:W,H:H,R:d.R};},
   durus:function(){var d=olcu();return {kare:durus(d).kare,egim:egim,donus:donus};},
   at:function(){var d=olcu();return {sahlan:sahlan,ax:d.ax,yer:d.yer,atH:d.atH,atW:AT.dur.W*d.atK,W:W};},
-  kalk:function(){sahaKalk();}};
+  kalk:function(){sahaKalk();},
+  bitir:function(){kilit=true;bitir();}};
 })();
 </script>
 </body>

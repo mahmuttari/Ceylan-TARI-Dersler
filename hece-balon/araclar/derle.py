@@ -40,7 +40,7 @@ def main():
     y = icerik['yonergeler']
     metin.update({'y_baslangic': y['baslangic'], 'y_anetil': 'Birinci bölüm: Anetil harfleri!',
                   'y_okurim': 'İkinci bölüm: Okurım harfleri!', 'y_karisik': 'Karışık bölüm: iki grup birlikte!',
-                  'y_bitis': 'Tebrikler! Bütün cümleleri tamamladın.'})
+                  'y_tebrikler': 'Tebrikler!', 'y_caliskan': 'Sen çok çalışkan bir öğrencisin.'})
     cihaz = sorted(k for k in metin if k not in ses)
     # Ses efektleri (konuşma değil): at kişnemesi (öğretmenin verdiği kayıt; kaynağı kaynak/ses-efekt-kaynak/)
     efekt_ses = {p.stem: b64(p) for p in sorted((K / 'ses-efekt').glob('*.mp3'))}
@@ -51,6 +51,9 @@ def main():
     akv = (DEPO / 'n-harfi-akvaryum' / 'index.html').read_text(encoding='utf-8')
     m = re.search(r'const APPLAUSE_SRC = "(data:audio/[^"]+)"', akv)
     alkis = m.group(1) if m else None
+    kalabalik = K / 'ses-efekt-alkis' / 'alkis.mp3'      # öğretmenin alkışından türetilen kalabalık alkış
+    if kalabalik.exists():
+        alkis = 'data:audio/mpeg;base64,' + b64(kalabalik)
 
     veri = {
         'icerik': icerik, 'gorsel': gorsel,
