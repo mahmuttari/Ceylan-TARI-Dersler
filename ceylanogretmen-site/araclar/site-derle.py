@@ -93,7 +93,7 @@ footer{{margin-top:24px;font-size:14px;color:var(--muted);text-align:center}}
     <h2>Öteki oyunlar</h2>
     <ul class="diger">{diger}</ul>
   </article>
-  <footer>👩‍🏫 Ceylan Öğretmen'in Dijital Sınıfı • <a href="/">ceylanogretmen.com</a></footer>
+  <footer><img src="/gorsel/ogretmen-yuz.webp" width="22" height="22" alt="" style="vertical-align:-5px;border-radius:7px"> Ceylan Öğretmen'in Dijital Sınıfı • <a href="/">ceylanogretmen.com</a></footer>
 </div>
 <script>
 fetch('/api/ayarlar',{{cache:'no-store'}}).then(function(r){{return r.ok?r.json():null;}}).then(function(a){{
