@@ -1,17 +1,19 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><link rel="stylesheet" href="ortak.css">
 <style>
-.ogr{font-size:150px;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,sallan 2.4s ease-in-out .8s infinite;transform-origin:50% 90%}
-h1{font-size:68px;font-weight:900;line-height:1.05;margin-top:10px;animation:yuksel .6s ease-out .45s both;color:#312e81}
+.ogr{height:250px;filter:drop-shadow(0 10px 16px rgba(30,41,59,.2));animation:pop .7s cubic-bezier(.3,1.6,.5,1) both,selam 2.4s ease-in-out .8s infinite;transform-origin:50% 100%}
+@keyframes selam{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-1.5deg)}}
+h1{margin-top:4px!important}
+h1{font-size:60px;font-weight:900;line-height:1.05;margin-top:10px;animation:yuksel .6s ease-out .45s both;color:#312e81}
 h1 b{color:#db2777}
 p{font-size:32px;font-weight:800;color:#475569;margin-top:12px;animation:yuksel .6s ease-out .8s both}
 .oyunlar{display:flex;gap:22px;margin-top:34px}
-.oyunlar span{width:96px;height:96px;border-radius:28px;background:#fff;box-shadow:0 10px 26px #4f46e526;display:flex;align-items:center;justify-content:center;font-size:56px;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+.oyunlar span{width:150px;height:86px;border-radius:20px;background:#fff center/cover no-repeat;border:4px solid #fff;box-shadow:0 10px 26px #4f46e526;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
 </style></head><body>
 <span class="balon" style="left:70px;top:90px">🎈</span><span class="balon" style="right:90px;top:120px;animation-delay:-1.2s">⭐</span>
 <span class="balon" style="left:140px;bottom:90px;animation-delay:-2s">🌸</span><span class="balon" style="right:150px;bottom:80px;animation-delay:-.6s">🎈</span>
 <div class="sahne">
- <div class="ogr">👩‍🏫</div>
+ <img class="ogr" src="../../ceylanogretmen-site/gorsel/ogretmen.webp" alt="">
  <h1>Ceylan Öğretmen'in<br><b>Dijital Sınıfı</b></h1>
  <p>1. sınıf için eğitici oyunlar</p>
- <div class="oyunlar"><span style="animation-delay:1.2s">🔤</span><span style="animation-delay:1.35s">🔎</span><span style="animation-delay:1.5s">🐠</span><span style="animation-delay:1.65s">🎈</span><span style="animation-delay:1.8s">🤠</span></div>
+ <div class="oyunlar"><span style="animation-delay:1.20s;background-image:url(../../ceylanogretmen-site/gorsel/kart-anetil.webp);background-position:50% 42%"></span><span style="animation-delay:1.35s;background-image:url(../../ceylanogretmen-site/gorsel/kart-a-harfi.webp);background-position:50% 50%"></span><span style="animation-delay:1.50s;background-image:url(../../ceylanogretmen-site/gorsel/kart-n-harfi.webp);background-position:50% 55%"></span><span style="animation-delay:1.65s;background-image:url(../../ceylanogretmen-site/gorsel/kart-balon.webp);background-position:50% 62%"></span><span style="animation-delay:1.80s;background-image:url(../../ceylanogretmen-site/gorsel/kart-hece-balon.webp);background-position:50% 72%"></span></div>
 </div></body></html>
