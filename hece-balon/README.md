@@ -12,7 +12,8 @@
   Attıktan kısa süre sonra yavaşça bize dönüp el sallar; oyun başında ve kelime tamamlanınca da bize dönüktür.
 - Üstte bir cümle vardır; bir kelimesi eksiktir ve hece kutucukları olarak görünür (ör. "Anne, [na][ne] al.").
   Çocuk eksik kelimenin **hecelerini sırayla** vurur. Doğru hece balondan uçup kutucuğa yerleşir.
-- Sağ alt köşede kovboyun atı durur; her doğru hecede şaha kalkıp kişner.
+- Sağ alt köşede kovboyun atı durur; her doğru hecede sessizce sevinçle zıplar, kelime tamamlanınca şaha
+  kalkıp kişner.
 - Kelime tamamlanınca (kişneme bitince) kelime, sonra bütün cümle, ara ara da bir tebrik seslendirilir; hiçbir söz
   bir sonrakinin altında kalmaz, sıradaki cümle tebrik bittikten sonra okunur.
 - Yanlış hece vurulursa balon sallanır, alttaki şerit aranan heceyi söyler; üst üste iki yanlışta kısa bir
@@ -51,8 +52,9 @@
   Cümleler ve kalan sözler ElevenLabs kredisi yenilenene (5 Aralık 2026) kadar cihazın Türkçe sesiyle
   (Google / Apple) okunur; `araclar/seslendir.py` o gün hepsini Deniz sesiyle üretip yerine koyar.
   Evren (voxcpm2) denendi, Türkçe telaffuzu yetersiz bulunduğu için kullanılmıyor. Heceler tek başına okunmaz;
-  doğru hece neşeli bir çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. At kişnemesi sentezdir
-  (yükselen, sonra titreyerek alçalan iki temel frekans ve burun hırıltısı; `araclar/kisneme.py`). Alkış:
+  doğru hece neşeli bir çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. At kişnemesi sentezdir:
+  çizgi film tadında, perdesi basamak basamak inen tatlı bir "hi-hi-hi-hiii" ve sonunda kısa dudak pırpırı
+  (`araclar/kisneme.py`; üç çeşidi var: `--hepsi KLASÖR`, oyundaki `a`). Alkış:
   Wikimedia Commons "Clapping hurray.ogg" (kamu malı, N Harfi Akvaryumu'ndan).
 - **Yazı tipi:** OkulHarf (Quicksand / SIL OFL 1.1'den türetilmiş, dik temel harf "a"), Balon Avı'ndan.
 
