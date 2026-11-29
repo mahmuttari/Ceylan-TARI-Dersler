@@ -170,12 +170,15 @@ SENARYO['balon'] = {
     await p.click('.start-btn'); await bekle(p, 200);
     await p.evaluate(() => { if (soundOn) toggleSound(); });  // oyun sesi kapalı
     await p.evaluate(() => {
-      window.__nisan = (gecikme) => {
+      window.__nisan = (gecikme, yakin) => {
         const d = dims(), g = d.D * 0.55, fdt = 1 / 60, h = fdt / 4;
         const canli = storks.filter(s => !s.popped);
         if (!canli.some(s => s.num === target)) return null;
         let en = null;
-        for (let p = 0.5; p <= 1.0001; p += 0.05) for (let th = AIM_MIN; th <= 0.1; th += 0.008) {
+        const pA = yakin ? [yakin.p - 0.04, yakin.p, yakin.p + 0.04] : [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1];
+        const t1 = yakin ? Math.max(AIM_MIN, yakin.th - 0.06) : AIM_MIN, t2 = yakin ? Math.min(0.1, yakin.th + 0.06) : 0.1;
+        for (const p of pA) for (let th = t1; th <= t2; th += 0.006) {
+          if (p > 1 || p < 0.13) continue;
           const tip = arrowTip(d, th, p), v = launchSpeed(d, p);
           let x = tip.x, y = tip.y, vx = Math.cos(th) * v, vy = Math.sin(th) * v, t = gecikme, bitti = false, enIyi = 9, ucus = 0;
           for (let f = 0; f < 150 && !bitti; f++) {
@@ -187,12 +190,12 @@ SENARYO['balon'] = {
                 const by = s.y - 3.3 * d.u + Math.sin(tm * 1.7 + s.bp) * 0.09 * d.u;
                 const ex = (x - bx) / (0.88 * d.R), ey = (y - by) / d.R, e = ex * ex + ey * ey;
                 if (s.num === target) { if (e < enIyi && bx < W - d.R && bx > d.R) { enIyi = e; ucus = t - gecikme; } if (e <= 1 && e > enIyi + 0.0) {} }
-                else if (e <= 1.15) { bitti = true; enIyi = 9; break; }   // önce yanlış balona değer: ele
+                else if (e <= 1.8) { bitti = true; enIyi = 9; break; }   // önce yanlış balona değer: ele
               }
               if (!bitti && (y >= groundAt(x, d) || x > W + 60 || x < -60 || y < -H * 0.7)) bitti = true;
             }
           }
-          if (enIyi < 0.25 && (!en || enIyi + Math.abs(p - 0.75) * 0.3 < en.e + Math.abs(en.p - 0.75) * 0.3)) en = { th, p, e: enIyi, ucus };
+          if (enIyi < 0.15 && (!en || enIyi + Math.abs(p - 0.75) * 0.3 < en.e + Math.abs(en.p - 0.75) * 0.3)) en = { th, p, e: enIyi, ucus };
         }
         if (!en) return null;
         const r = cv.getBoundingClientRect();
@@ -203,17 +206,36 @@ SENARYO['balon'] = {
     await bekle(p, 300);
   },
   oyna: async (p, ms) => {
+    // Not: bu tuvalde her fare adımı ~0,1 sn sürüyor; gecikme ölçülüp çözüme katılır.
     const t0 = Date.now();
-    await p.mouse.move(700, 300);
-    while (Date.now() - t0 < ms - 1800) {
+    const ilk = await p.evaluate(() => { const r = cv.getBoundingClientRect(), d = dims(); return { x: r.left + d.bx + 230, y: r.top + d.by - 170 }; });
+    let tb = Date.now(); await p.mouse.move(ilk.x, ilk.y, { steps: 4 }); let adim = Math.max(0.03, (Date.now() - tb) / 4000);
+    while (Date.now() - t0 < ms - 1600) {
       const sim = await p.evaluate(() => ({ r: reload, hedef: target }));
-      let n = await p.evaluate(() => window.__nisan(0.45));
+      const DRAG = 5;
+      let n = await p.evaluate(g => window.__nisan(g), 0.12 + adim * DRAG);
       if (!n || sim.r > 0) { await bekle(p, 120); continue; }
       const S = { x: n.cx + n.bx + 230, y: n.cy + n.by - 170 };
       const uc = q => { const dist = q.p * q.pull; return { x: S.x - Math.cos(q.th) * dist, y: S.y - Math.sin(q.th) * dist }; };
+      await p.mouse.move(S.x, S.y, { steps: 1 }); await p.mouse.down();
+      let e = uc(n); tb = Date.now(); await p.mouse.move(e.x, e.y, { steps: DRAG }); adim = (Date.now() - tb) / 1000 / DRAG;
+      // bırakmadan hemen önce son düzeltme (yakın çevrede hızlı arama, olmazsa tam arama)
+      const g2 = 0.05 + adim * 1.5;
+      let n2 = await p.evaluate(([g, q]) => window.__nisan(g, q), [g2, { p: n.p, th: n.th }]);
+      if (!n2) n2 = await p.evaluate(g => window.__nisan(g), g2 + 0.1);
+      if (!n2) { await p.mouse.move(S.x, S.y, { steps: 1 }); await p.mouse.up(); continue; }   // atış yok: ok geri bırakılır
+      n = n2; e = uc(n); await p.mouse.move(e.x, e.y, { steps: 1 });
+      await p.mouse.up();
+      await bekle(p, n.ucus * 1000 + 300);
+      await p.waitForFunction(h => target !== h || finished, sim.hedef, { timeout: 1500 }).catch(() => {});
+      await bekle(p, 200);
+    }
+  },
+};
+      const uc = q => { const dist = q.p * q.pull; return { x: S.x - Math.cos(q.th) * dist, y: S.y - Math.sin(q.th) * dist }; };
       await p.mouse.move(S.x, S.y, { steps: 8 }); await p.mouse.down();
       let e = uc(n); await p.mouse.move(e.x, e.y, { steps: 14 });
-      const n2 = await p.evaluate(() => window.__nisan(0.02));      // bırakmadan hemen önce son düzeltme
+      const n2 = await p.evaluate(q => window.__nisan(0.06, q), { p: n.p, th: n.th });      // bırakmadan hemen önce son düzeltme
       if (n2) { n = n2; e = uc(n); await p.mouse.move(e.x, e.y, { steps: 2 }); }
       await p.mouse.up();
       await bekle(p, n.ucus * 1000 + 350);
