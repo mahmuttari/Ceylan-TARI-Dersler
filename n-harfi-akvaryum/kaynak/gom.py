@@ -51,10 +51,25 @@ def kirp(im, pay=4):
 
 
 def izgara(im, sutun, satir):
-    w, h = im.width / sutun, im.height / satir
-    for j in range(satir):
-        for i in range(sutun):
-            yield im.crop((round(i * w), round(j * h), round((i + 1) * w), round((j + 1) * h)))
+    """Sprite sayfasını parçalara ayırır. Düz ızgara kesimi taşan parçaları (kuyruk, anten)
+    yanlış hücreye bırakabildiği için bağlantılı bileşenler kullanılır: her bileşen ağırlık
+    merkezinin düştüğü hücreye verilir, her hücre yalnız kendi bileşenlerini taşır."""
+    a = np.array(im)
+    maske = a[:, :, 3] >= 24
+    birlesik = ndimage.binary_dilation(maske, iterations=6)       # ince antenleri gövdeye bağla
+    etiket, n = ndimage.label(birlesik)
+    hw, hh = im.width / sutun, im.height / satir
+    hucre = {}
+    for e, (sy, sx) in enumerate(ndimage.center_of_mass(maske, etiket, range(1, n + 1)), start=1):
+        if np.isnan(sx):
+            continue
+        k = min(satir - 1, int(sy // hh)) * sutun + min(sutun - 1, int(sx // hw))
+        hucre.setdefault(k, []).append(e)
+    for k in range(sutun * satir):
+        sec = np.isin(etiket, hucre.get(k, [])) & maske
+        b = a.copy()
+        b[~sec] = 0
+        yield Image.fromarray(b)
 
 
 def kucult(im, en_uzun):
