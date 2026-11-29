@@ -48,10 +48,12 @@
   arka plan; balon ve ok Balon Avı'ndan).
   Okçu, Codex'e oyuncak okçuluk seti olarak tarif edildi; 40° karesini üretmedi, o açı gövde yatışıyla kapatılır.
 - **Sesler:** ElevenLabs "Deniz - Warm Turkish Storyteller" sesi (Huhu Yolu ve Balon Avı ile aynı ses).
-  19 kelime ve övgü/teşvik sözleri Huhu Yolu'nun hazır kayıtlarından alındı (`araclar/huhu-sesleri.py`).
-  Cümleler ve kalan sözler ElevenLabs kredisi yenilenene (5 Aralık 2026) kadar cihazın Türkçe sesiyle
-  (Google / Apple) okunur; `araclar/seslendir.py` o gün hepsini Deniz sesiyle üretip yerine koyar.
-  Evren (voxcpm2) denendi, Türkçe telaffuzu yetersiz bulunduğu için kullanılmıyor. Heceler tek başına okunmaz;
+  19 kelime ve övgü/teşvik sözleri Huhu Yolu'nun hazır kayıtlarından alındı (`araclar/huhu-sesleri.py`); bütün
+  cümleler, kalan 5 kelime ve bölüm yönergeleri 29 Kasım 2026'da ElevenLabs'te üretildi (`araclar/seslendir.py`,
+  her kayıt konuşma tanımayla doğrulandı). Tebrik sözleri ElevenLabs'te üretilmez: Ceylan Öğretmen kendi
+  kayıtlarını verecek; o zamana kadar bitiş sözü cihazın Türkçe sesiyle okunur. "Okurım" sözünü konuşma tanıma
+  "okurum" diye yazıyor (gerçek kelimeye düzeltiyor); son ünlünün ikinci formantı ölçülerek "ı" okunduğu
+  doğrulandı. Evren (voxcpm2) denendi, Türkçe telaffuzu yetersiz bulunduğu için kullanılmıyor. Heceler tek başına okunmaz;
   doğru hece neşeli bir çan sesiyle karşılanır. Ok, patlama, çan, yanlış sesleri tarayıcıda üretilir. At kişnemesi gerçek kayıttır (Ceylan Öğretmen'in verdiği;
   özgün dosya `kaynak/ses-efekt-kaynak/kisneme-kayit.m4a`). Baştaki sessizlik kırpıldı, sonu yumuşatıldı, ses
   −1 dB tepeye yükseltildi. `araclar/kisneme.py` sentez yedeğidir, kullanılmıyor. Alkış:

@@ -3,7 +3,7 @@
 ile aynı ses ve ayarlar).
 
 Eksik kayıtları üretir: bütün cümleler (c_*), Huhu Yolu'nda bulunmayan kelimeler (k_*) ve sözlü yönergeler
-(y_baslangic, y_anetil, y_okurim, y_karisik, y_bitis). Huhu Yolu'ndan alınan kayıtlara (araclar/huhu-sesleri.py)
+(y_baslangic, y_anetil, y_okurim, y_karisik); tebrik sözleri üretilmez. Huhu Yolu'ndan alınan kayıtlara (araclar/huhu-sesleri.py)
 dokunmaz. Her kayıt ElevenLabs konuşma tanımasıyla (scribe_v1) yazıya dökülüp metinle karşılaştırılır.
 Çalışmadan önce kalan krediyi denetler; yetmiyorsa hiçbir şey harcamadan durur.
 
@@ -35,8 +35,9 @@ def metinler():
             m['k_' + o['id']] = o['eksik']
     y = ICERIK['yonergeler']
     m.update({'y_baslangic': y['baslangic'], 'y_anetil': 'Birinci bölüm: Anetil harfleri!',
-              'y_okurim': 'İkinci bölüm: Okurım harfleri!', 'y_karisik': 'Karışık bölüm: iki grup birlikte!',
-              'y_bitis': 'Tebrikler! Bütün cümleleri tamamladın.'})
+              'y_okurim': 'İkinci bölüm: Okurım harfleri!', 'y_karisik': 'Karışık bölüm: iki grup birlikte!'})
+    # Tebrik sözleri (y_dogru_*, y_yasasin, y_bitis, y_bitis_tam) burada üretilmez: Ceylan Öğretmen kendi
+    # kayıtlarını verir.
     return m
 
 
