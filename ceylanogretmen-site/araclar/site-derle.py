@@ -136,7 +136,7 @@ def main():
         boy = oyun_dosyasi(o)
         tanitim(o)
         print(f"{o['id']:11} oyunlar/{o['id']}.html {boy // 1024} KB  ->  /oyun/{o['slug']}/")
-    adresler = [SITE + '/'] + [f"{SITE}/oyun/{o['slug']}/" for o in V['oyunlar']]
+    adresler = [SITE + '/'] + [f"{SITE}/oyun/{o['slug']}/" for o in V['oyunlar']] + [f'{SITE}/foyler/']
     (KOK / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + ''.join(f'  <url><loc>{a}</loc><lastmod>{BUGUN}</lastmod></url>\n' for a in adresler) + '</urlset>\n', encoding='utf-8')
     (KOK / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /yonetim/\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
