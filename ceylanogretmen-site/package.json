@@ -2,6 +2,11 @@
   "name": "ceylanogretmen-site",
   "private": true,
   "type": "module",
+  "scripts": {
+    "dev": "npx --yes wrangler@4.152.0 dev",
+    "deploy": "npx --yes wrangler@4.152.0 deploy",
+    "test": "node araclar/api-sina.mjs"
+  },
   "dependencies": {
     "@netlify/blobs": "^8.2.0"
   }
