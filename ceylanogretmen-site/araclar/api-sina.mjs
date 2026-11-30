@@ -36,10 +36,13 @@ const degiskenler = {
 };
 const argv = ['--yes', WRANGLER, 'dev', '--port', String(PORT), '--ip', '127.0.0.1', '--persist-to', kalici, '--show-interactive-dev-session=false',
   ...Object.entries(degiskenler).flatMap(([k, v]) => ['--var', `${k}:${v}`])];
-const wr = spawn('npx', argv, { cwd: KLASOR, env: { ...process.env, NO_PROXY: '127.0.0.1,localhost', no_proxy: '127.0.0.1,localhost' } });
+// Windows'ta npx bir .cmd betiğidir ve kabuksuz başlatılamaz; npm'in npx-cli.js'i node ile doğrudan çalıştırılır.
+const [komut, onEk] = process.platform === 'win32'
+  ? [process.execPath, [join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npx-cli.js')]] : ['npx', []];
+const wr = spawn(komut, [...onEk, ...argv], { cwd: KLASOR, env: { ...process.env, NO_PROXY: '127.0.0.1,localhost', no_proxy: '127.0.0.1,localhost' } });
 let gunluk = ''; wr.stdout.on('data', d => gunluk += d); wr.stderr.on('data', d => gunluk += d);
 
-const bitir = (kod) => { wr.kill('SIGTERM'); resend.close(); rmSync(kalici, { recursive: true, force: true }); process.exit(kod); };
+const bitir = (kod) => { wr.kill('SIGTERM'); resend.close(); try { rmSync(kalici, { recursive: true, force: true, maxRetries: 5, retryDelay: 400 }); } catch { /* Windows: wrangler dosyayı hâlâ tutuyorsa geçici klasör kalır */ } process.exit(kod); };
 const bekle = (ms) => new Promise(r => setTimeout(r, ms));
 for (let i = 0; ; i++) {
   try { const r = await fetch(BASE + '/robots.txt'); if (r.status) break; } catch {}
@@ -122,6 +125,46 @@ r = await gonder('/api/yonetim', { islem: 'duyuru-sil', id: duyuruId }, cerez); 
 sina('duyuru sil → 200, panelde 1 duyuru kalır', r.status === 200 && j?.duyurular.length === 1);
 r = await gonder('/api/yonetim', { islem: 'oyun', id: 'hece', yayinda: true }, cerez);
 r = await al('/api/ayarlar'); j = await jsonAl(r); sina('oyun yeniden açılır', j?.oyunlar.hece === true);
+console.log('Ders föyleri');
+const pdfBayt = new TextEncoder().encode('%PDF-1.4\n% sahte föy\n%%EOF\n');
+const foyFormu = (alanlar) => { const f = new FormData(); for (const [k, v] of Object.entries(alanlar)) f.append(k, v); return f; };
+const foyGonder = (f, c = cerez) => al('/api/yonetim/foyler', { method: 'POST', headers: c ? { cookie: c } : {}, body: f });
+r = await al('/api/foyler'); j = await jsonAl(r); sina('GET /api/foyler → 200, boş liste', r.status === 200 && Array.isArray(j?.foyler) && j.foyler.length === 0, JSON.stringify(j));
+r = await foyGonder(foyFormu({ baslik: 'X', pdf: new Blob([pdfBayt], { type: 'application/pdf' }) }), null); sina('oturumsuz föy yükleme → 401', r.status === 401, r.status);
+r = await foyGonder(foyFormu({ baslik: 'X', pdf: new Blob(['merhaba'], { type: 'application/pdf' }) })); sina('PDF olmayan dosya → 400', r.status === 400, r.status);
+r = await foyGonder(foyFormu({ baslik: '  ', pdf: new Blob([pdfBayt], { type: 'application/pdf' }) })); sina('boş başlık → 400', r.status === 400, r.status);
+r = await foyGonder(foyFormu({ baslik: 'X', pdf: new Blob([pdfBayt]), kapak: new Blob(['<svg/>'], { type: 'image/svg+xml' }) })); sina('SVG önizleme reddedilir → 400', r.status === 400, r.status);
+r = await foyGonder(foyFormu({ baslik: 'Hece Çalışma Sayfası', etiket: 'Okuma • 1. Sınıf', aciklama: 'Açık ve kapalı heceler.', sayfa: '3',
+  pdf: new Blob([pdfBayt], { type: 'application/pdf' }), kapak: new Blob([new Uint8Array([1, 2, 3])], { type: 'image/webp' }) }));
+j = await jsonAl(r); const foyId = j?.id;
+sina('föy yükle → 200 ve kimlik', r.status === 200 && /^[a-f0-9]{12}$/.test(foyId || ''), JSON.stringify(j));
+r = await foyGonder(foyFormu({ baslik: 'İkinci Föy', pdf: new Blob([pdfBayt]) })); j = await jsonAl(r); const foyId2 = j?.id;
+sina('önizlemesiz ikinci föy → 200, liste başında', r.status === 200 && j?.foyler?.[0]?.id === foyId2 && j.foyler[0].kapak === false);
+r = await al('/api/foyler'); j = await jsonAl(r);
+const f1 = j?.foyler?.find(x => x.id === foyId);
+sina('herkese açık listede 2 föy, bilgiler doğru', j?.foyler?.length === 2 && f1?.baslik === 'Hece Çalışma Sayfası' && f1.sayfa === 3 && f1.dosyaAdi === 'hece-calisma-sayfasi.pdf' && !!f1.kapakAdres, JSON.stringify(j));
+r = await al(`/api/foy/${foyId}.pdf`); let b = new Uint8Array(await r.arrayBuffer());
+sina('PDF sunulur (application/pdf, aynı baytlar, dosya adı)', r.status === 200 && r.headers.get('content-type') === 'application/pdf' && b.length === pdfBayt.length && /hece-calisma-sayfasi\.pdf/.test(r.headers.get('content-disposition') || ''), r.status);
+r = await al(`/api/foy/${foyId}.kapak`); b = new Uint8Array(await r.arrayBuffer());
+sina('önizleme sunulur (image/webp)', r.status === 200 && r.headers.get('content-type') === 'image/webp' && b.length === 3, r.headers.get('content-type'));
+r = await al(`/api/foy/${foyId2}.kapak`); sina('önizlemesi olmayan föyün kapağı → 404', r.status === 404, r.status); await r.arrayBuffer();
+r = await al('/api/foy/abc.pdf'); sina('geçersiz föy yolu → 404', r.status === 404, r.status); await r.arrayBuffer();
+r = await gonder('/api/yonetim/foyler', { islem: 'durum', id: foyId, aktif: false }, cerez); sina('föy gizle → 200', r.status === 200, r.status);
+r = await al('/api/foyler'); j = await jsonAl(r); sina('gizli föy herkese açık listede yok', j?.foyler?.length === 1 && j.foyler[0].id === foyId2);
+r = await al(`/api/foy/${foyId}.pdf`); sina('gizli föyün PDF\'i oturumsuz → 404', r.status === 404, r.status); await r.arrayBuffer();
+r = await al(`/api/foy/${foyId}.pdf`, { headers: { cookie: cerez } }); sina('gizli föyün PDF\'i öğretmene açık', r.status === 200, r.status); await r.arrayBuffer();
+r = await gonder('/api/yonetim/foyler', { islem: 'durum', id: foyId, aktif: true }, cerez);
+r = await gonder('/api/yonetim/foyler', { islem: 'sira', id: foyId, yon: 'yukari' }, cerez); j = await jsonAl(r);
+sina('sıra: föy yukarı taşınır', j?.foyler?.[0]?.id === foyId);
+r = await gonder('/api/yonetim/foyler', { islem: 'duzenle', id: foyId, baslik: 'Hece Föyü', etiket: '', aciklama: 'Yeni açıklama' }, cerez); j = await jsonAl(r);
+sina('düzenle → başlık ve açıklama değişir', j?.foyler?.[0]?.baslik === 'Hece Föyü' && j.foyler[0].aciklama === 'Yeni açıklama' && j.foyler[0].etiket === '');
+r = await gonder('/api/yonetim/foyler', { islem: 'duzenle', id: foyId, baslik: ' ' }, cerez); sina('boş başlıkla düzenleme → 400', r.status === 400);
+r = await gonder('/api/yonetim/foyler', { islem: 'sil', id: foyId2 }, cerez); j = await jsonAl(r);
+sina('föy sil → listede 1 föy kalır', r.status === 200 && j?.foyler?.length === 1);
+r = await al(`/api/foy/${foyId2}.pdf`); sina('silinen föyün PDF\'i → 404', r.status === 404, r.status); await r.arrayBuffer();
+r = await al('/api/yonetim/foyler'); sina('GET /api/yonetim/foyler oturumsuz → 401', r.status === 401);
+r = await al('/foyler/'); t = await r.text(); sina('/foyler/ sayfası → 200 ve API\'yi okur', r.status === 200 && t.includes('/api/foyler'));
+
 r = await gonder('/api/yonetim', { islem: 'bilinmez' }, cerez); sina('bilinmeyen işlem → 400', r.status === 400);
 r = await gonder('/api/yonetim', { islem: 'cikis' }, cerez);
 sina('çıkış → çerez silinir (Max-Age=0)', r.status === 200 && /oturum=;.*Max-Age=0/.test(r.headers.get('set-cookie') || ''));

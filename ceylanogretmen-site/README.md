@@ -10,6 +10,10 @@ Netlify projesi `ceylanogretmen`'i gösterir; `netlify.toml` ve `netlify/` o yü
   yollar, gövdeler, çerez ve anahtarlar aynıdır. `worker/index.mjs` yönlendirici; `worker/islevler/`:
   `ayarlar` (GET /api/ayarlar), `giris-kod` (POST /api/giris/kod, Resend ile e-posta), `giris-dogrula`
   (POST /api/giris/dogrula, HMAC imzalı 7 günlük oturum çerezi), `yonetim` (GET/POST /api/yonetim). Ortak kod `worker/ortak.mjs`.
+- Ders föyleri (1 Aralık 2026): öğretmen panelden PDF yükler (`yonetim/index.html` › "Yeni ders föyü"; ilk sayfa önizlemesi
+  tarayıcıda pdf.js ile çizilir). API `worker/islevler/foyler.mjs`: `GET /api/foyler`, `GET /api/foy/<id>.pdf|.kapak`,
+  `/api/yonetim/foyler` (oturum: yükle, gizle, düzenle, sırala, sil). Dosyalar KV'de (`foyler`, `foy-pdf:<id>`, `foy-kapak:<id>`;
+  PDF en fazla 20 MB). `/foyler/` sayfası listeyi API'den çizer.
 - Ayarlar Cloudflare KV ad alanı `ceylanogretmen-site-ayarlari`'ndadır (bağlama `AYARLAR`; anahtarlar `ayarlar`, `giris-durum`).
   Netlify Blobs `site-ayarlari` deposunun karşılığıdır; ikisi de "sonunda tutarlı" (eventual) çalışır.
 - Gizli değerler depoya yazılmaz; Cloudflare › Workers & Pages › `ceylanogretmen` › Settings › Variables and Secrets:
@@ -32,7 +36,7 @@ Görünürlük (28 Kasım 2026):
 
 `node araclar/api-sina.mjs` (bu klasörden, ~70 sn): `wrangler dev`'i boş bir KV ile başlatır, sahte bir Resend sunucusu açar;
 statik dosyaları, yayına girmemesi gereken dosyaları, HSTS'yi ve panel API'sinin tamamını (kod gönderme, 60 sn bekleme,
-5 yanlış deneme sınırı, tek kullanımlık kod, çerez imzası, oyun gizleme, duyurular, çıkış) dener. 30 Kasım 2026: 56/56.
+5 yanlış deneme sınırı, tek kullanımlık kod, çerez imzası, oyun gizleme, duyurular, çıkış) dener. 1 Aralık 2026: 79/79 (föyler dahil; Windows'ta da çalışır).
 
 ## Yayın (Cloudflare)
 

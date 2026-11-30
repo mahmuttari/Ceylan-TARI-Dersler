@@ -6,18 +6,21 @@ import ayarlar from './islevler/ayarlar.mjs';
 import girisKod from './islevler/giris-kod.mjs';
 import girisDogrula from './islevler/giris-dogrula.mjs';
 import yonetim from './islevler/yonetim.mjs';
+import { foyListesi, foyDosyasi, foyYonetim } from './islevler/foyler.mjs';
 
 const YOLLAR = {
   '/api/ayarlar': ayarlar,
   '/api/giris/kod': girisKod,
   '/api/giris/dogrula': girisDogrula,
   '/api/yonetim': yonetim,
+  '/api/foyler': foyListesi,
+  '/api/yonetim/foyler': foyYonetim,
 };
 
 export default {
   async fetch(req, env) {
     const yol = new URL(req.url).pathname;
-    const islev = YOLLAR[yol];
+    const islev = YOLLAR[yol] || (yol.startsWith('/api/foy/') ? foyDosyasi : null);
     if (!islev) {
       // /api/ dışındaki bir istek buraya düşerse (ör. yerel denemede) statik dosyalara bırak
       if (!yol.startsWith('/api/')) return env.ASSETS.fetch(req);

@@ -69,6 +69,23 @@
   .bos{color:var(--muted);font-weight:700;font-size:14px;padding:6px 0}
   .bildirim{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}
   .bildirim.goster{opacity:1}
+  input.alan{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px}
+  input.alan:focus{outline:none;border-color:var(--indigo)}
+  .izgara{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .izgara .tam{grid-column:1/-1}
+  @media (max-width:560px){.izgara{grid-template-columns:1fr}}
+  .dosya-sec{display:flex;align-items:center;gap:12px;border:2px dashed #c7d2fe;border-radius:16px;padding:12px;background:#f8faff;cursor:pointer}
+  .dosya-sec input{display:none}
+  .dosya-sec canvas,.dosya-sec .yer{width:64px;height:90px;border-radius:8px;background:#e0e7ff;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:28px}
+  .dosya-sec b{display:block}
+  .dosya-sec small{color:var(--muted);font-weight:700}
+  .foy{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .foy img,.foy .yer{width:52px;height:74px;border-radius:8px;object-fit:cover;background:#e0e7ff;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:24px}
+  .foy .govde{flex:1;min-width:0}
+  .foy .ad{font-weight:900;word-wrap:break-word}
+  .foy .bilgi{font-size:12.5px;font-weight:700;color:var(--muted);margin-top:2px}
+  .foy.pasif .ad{color:var(--muted)}
+  .foy .satir{gap:6px}
   [hidden]{display:none !important}
 </style>
 </head>
@@ -108,6 +125,32 @@
       <h2>🎮 Oyunlar</h2>
       <p class="ac">Kapalı oyunlar ana sayfada görünmez. Değişiklik hemen kaydedilir.</p>
       <div id="oyunListe"></div>
+    </section>
+
+    <section class="kart">
+      <h2>📄 Yeni ders föyü</h2>
+      <p class="ac">PDF çalışma sayfası yükleyin; <a href="/foyler/" target="_blank" rel="noopener">Ders Föyleri</a> sayfasında indirilebilir olarak görünür.</p>
+      <form id="foyForm">
+        <label class="dosya-sec">
+          <input type="file" id="foyPdf" accept="application/pdf,.pdf">
+          <span class="yer" id="foyOnizYer">📄</span><canvas id="foyOniz" hidden></canvas>
+          <span><b id="foyDosyaAd">PDF dosyası seçin</b><small id="foyDosyaBilgi">En fazla 20 MB</small></span>
+        </label>
+        <div class="izgara" style="margin-top:12px">
+          <div class="tam"><label class="kucuk" for="foyBaslik">Başlık</label><input class="alan" id="foyBaslik" maxlength="80" placeholder="Örn: Hece Çalışma Sayfası" required></div>
+          <div><label class="kucuk" for="foyEtiket">Etiket (isteğe bağlı)</label><input class="alan" id="foyEtiket" maxlength="40" placeholder="Örn: Okuma • 1. Sınıf"></div>
+          <div class="tam"><label class="kucuk" for="foyAciklama">Kısa açıklama (isteğe bağlı)</label><textarea id="foyAciklama" maxlength="300" style="min-height:64px" placeholder="Föyde neler var?"></textarea></div>
+        </div>
+        <div class="satir">
+          <button class="btn" type="submit" id="foyBtn">Föyü yayınla</button>
+          <span class="mesaj" id="foyMesaj" style="margin:0" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="kart">
+      <h2>🗂️ Ders föyleri</h2>
+      <div id="foyListe"><div class="bos">Yükleniyor…</div></div>
     </section>
 
     <section class="kart">
@@ -169,7 +212,7 @@
   function girisGoster() { $('giris').hidden = false; $('panel').hidden = true; $('ustDugmeler').hidden = true; }
   function panelGoster(a) {
     ayarlar = a; $('giris').hidden = true; $('panel').hidden = false; $('ustDugmeler').hidden = false;
-    oyunlariCiz(); duyurulariCiz();
+    oyunlariCiz(); duyurulariCiz(); foylariYukle();
   }
   var geriSayim = null;
   function bekletme(saniye) {
@@ -296,6 +339,122 @@
       if (j._durum === 401) return girisGoster();
       if (j.duyurular) { ayarlar = j; duyurulariCiz(); bildir(basari); } else bildir(j.hata || 'Kaydedilemedi');
     }).catch(function () { bildir('Bağlantı hatası'); });
+  }
+
+  /* ---------- Ders föyleri ---------- */
+  // İlk sayfa önizlemesi tarayıcıda pdf.js ile çizilir; yüklenemezse föy önizlemesiz yayınlanır.
+  var PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/';
+  var foyKapak = null, foySayfa = null, foyler = [];
+  function boyutYaz(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+  function foyMesaj(m, tur) { var e = $('foyMesaj'); e.textContent = m || ''; e.className = 'mesaj ' + (tur || ''); }
+  function kapakCiz(dosya) {
+    foyKapak = null; foySayfa = null;
+    $('foyOniz').hidden = true; $('foyOnizYer').hidden = false;
+    return import(PDFJS + 'pdf.min.mjs').then(function (pdfjs) {
+      // Başka alan adındaki worker doğrudan başlatılamaz; aynı kökenli bir blob worker onu içe aktarır.
+      if (!pdfjs.GlobalWorkerOptions.workerPort) {
+        var u = URL.createObjectURL(new Blob(['import "' + PDFJS + 'pdf.worker.min.mjs";'], { type: 'text/javascript' }));
+        pdfjs.GlobalWorkerOptions.workerPort = new Worker(u, { type: 'module' });
+      }
+      return dosya.arrayBuffer().then(function (b) { return pdfjs.getDocument({ data: b }).promise; });
+    }).then(function (doc) {
+      foySayfa = doc.numPages;
+      return doc.getPage(1).then(function (s) {
+        var v0 = s.getViewport({ scale: 1 }), olcek = 600 / v0.width, v = s.getViewport({ scale: olcek });
+        var c = $('foyOniz'); c.width = Math.round(v.width); c.height = Math.round(v.height);
+        var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+        return s.render({ canvasContext: x, viewport: v }).promise.then(function () {
+          $('foyOniz').hidden = false; $('foyOnizYer').hidden = true;
+          return new Promise(function (ok) {
+            c.toBlob(function (bl) {
+              if (bl && bl.type === 'image/webp') return ok(bl);
+              c.toBlob(function (j) { ok(j); }, 'image/jpeg', 0.82);
+            }, 'image/webp', 0.82);
+          });
+        });
+      });
+    }).then(function (bl) {
+      foyKapak = bl && bl.size <= 1048576 ? bl : null;
+      $('foyDosyaBilgi').textContent = boyutYaz(dosya.size) + (foySayfa ? ' • ' + foySayfa + ' sayfa' : '');
+    }).catch(function () { $('foyDosyaBilgi').textContent = boyutYaz(dosya.size) + ' • önizleme çizilemedi (föy yine yayınlanır)'; });
+  }
+  $('foyPdf').addEventListener('change', function () {
+    var d = this.files[0]; foyMesaj('');
+    if (!d) return;
+    if (d.size > 20 * 1048576) { foyMesaj('PDF en fazla 20 MB olabilir.', 'hata'); this.value = ''; return; }
+    $('foyDosyaAd').textContent = d.name;
+    $('foyDosyaBilgi').textContent = boyutYaz(d.size) + ' • önizleme hazırlanıyor…';
+    if (!$('foyBaslik').value) $('foyBaslik').value = d.name.replace(/\.pdf$/i, '').replace(/[-_]+/g, ' ').trim().slice(0, 80);
+    kapakCiz(d);
+  });
+  $('foyForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = $('foyPdf').files[0], baslik = $('foyBaslik').value.trim();
+    if (!d) { foyMesaj('Önce PDF dosyasını seçin.', 'hata'); return; }
+    if (!baslik) { foyMesaj('Başlık yazın.', 'hata'); return; }
+    var f = new FormData();
+    f.append('pdf', d, 'foy.pdf'); f.append('baslik', baslik);
+    f.append('etiket', $('foyEtiket').value.trim()); f.append('aciklama', $('foyAciklama').value.trim());
+    if (foySayfa) f.append('sayfa', String(foySayfa));
+    if (foyKapak) f.append('kapak', foyKapak, 'kapak');
+    $('foyBtn').disabled = true; foyMesaj('Yükleniyor…');
+    fetch('/api/yonetim/foyler', { method: 'POST', credentials: 'same-origin', body: f }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { j._durum = r.status; return j; });
+    }).then(function (j) {
+      $('foyBtn').disabled = false;
+      if (j._durum === 401) return girisGoster();
+      if (j.ok) {
+        foyler = j.foyler; foylariCiz(); $('foyForm').reset(); foyKapak = null; foySayfa = null;
+        $('foyOniz').hidden = true; $('foyOnizYer').hidden = false;
+        $('foyDosyaAd').textContent = 'PDF dosyası seçin'; $('foyDosyaBilgi').textContent = 'En fazla 20 MB';
+        foyMesaj('Föy yayınlandı ✅', 'iyi'); bildir('Föy yayınlandı 📄');
+      } else foyMesaj(j.hata || 'Yüklenemedi.', 'hata');
+    }).catch(function () { $('foyBtn').disabled = false; foyMesaj('Bağlantı hatası.', 'hata'); });
+  });
+  function foyIslem(veri, basari) {
+    api('/api/yonetim/foyler', veri).then(function (j) {
+      if (j._durum === 401) return girisGoster();
+      if (j.foyler) { foyler = j.foyler; foylariCiz(); bildir(basari); } else bildir(j.hata || 'Kaydedilemedi');
+    }).catch(function () { bildir('Bağlantı hatası'); });
+  }
+  function foylariYukle() {
+    api('/api/yonetim/foyler').then(function (j) { if (j.foyler) { foyler = j.foyler; foylariCiz(); } });
+  }
+  function foylariCiz() {
+    var kutu = $('foyListe'); kutu.innerHTML = '';
+    if (!foyler.length) { kutu.innerHTML = '<div class="bos">Henüz föy yok.</div>'; return; }
+    foyler.forEach(function (f, i) {
+      var s = document.createElement('div'); s.className = 'foy' + (f.aktif ? '' : ' pasif');
+      s.innerHTML = (f.kapakAdres ? '<img alt="" loading="lazy">' : '<span class="yer">📄</span>') +
+        '<div class="govde"><div class="ad"></div><div class="bilgi"></div></div>' +
+        '<div class="satir"><button type="button" class="btn ikincil kucuk" data-i="yukari" title="Yukarı" aria-label="Yukarı taşı">↑</button>' +
+        '<button type="button" class="btn ikincil kucuk" data-i="asagi" title="Aşağı" aria-label="Aşağı taşı">↓</button>' +
+        '<a class="btn ikincil kucuk" target="_blank" rel="noopener" style="text-decoration:none">Aç</a>' +
+        '<button type="button" class="btn ikincil kucuk" data-i="duzenle">Düzenle</button>' +
+        '<button type="button" class="btn ikincil kucuk" data-i="durum"></button>' +
+        '<button type="button" class="btn tehlike kucuk" data-i="sil">Sil</button></div>';
+      if (f.kapakAdres) s.querySelector('img').src = f.kapakAdres;
+      s.querySelector('.ad').textContent = f.baslik;
+      s.querySelector('.bilgi').textContent = [f.etiket, f.sayfa ? f.sayfa + ' sayfa' : '', boyutYaz(f.boyut), tarih(f.olusturma), f.aktif ? 'yayında' : 'gizli'].filter(Boolean).join(' • ');
+      s.querySelector('a').href = f.pdf;
+      var db = s.querySelector('[data-i=durum]'); db.textContent = f.aktif ? 'Gizle' : 'Yayınla';
+      s.querySelector('[data-i=yukari]').disabled = i === 0;
+      s.querySelector('[data-i=asagi]').disabled = i === foyler.length - 1;
+      s.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        var t = b.getAttribute('data-i');
+        if (t === 'yukari' || t === 'asagi') foyIslem({ islem: 'sira', id: f.id, yon: t }, 'Sıra değişti');
+        else if (t === 'durum') foyIslem({ islem: 'durum', id: f.id, aktif: !f.aktif }, f.aktif ? 'Föy gizlendi' : 'Föy yayında');
+        else if (t === 'sil') { if (confirm('"' + f.baslik + '" kalıcı olarak silinsin mi?')) foyIslem({ islem: 'sil', id: f.id }, 'Föy silindi'); }
+        else if (t === 'duzenle') {
+          var b2 = prompt('Başlık', f.baslik); if (b2 === null) return;
+          var e2 = prompt('Etiket (boş bırakılabilir)', f.etiket || ''); if (e2 === null) return;
+          var a2 = prompt('Kısa açıklama (boş bırakılabilir)', f.aciklama || ''); if (a2 === null) return;
+          foyIslem({ islem: 'duzenle', id: f.id, baslik: b2, etiket: e2, aciklama: a2 }, 'Föy güncellendi');
+        }
+      });
+      kutu.appendChild(s);
+    });
   }
 
   function yukle() {
