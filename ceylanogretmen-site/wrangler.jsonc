@@ -1,0 +1,30 @@
+// ceylanogretmen.com — Cloudflare Workers (statik dosyalar + öğretmen paneli API'si). Ayrıntı: README › "Yayın (Cloudflare)".
+// Yayın bu klasörden: npx --yes wrangler@4.152.0 deploy
+{
+  "name": "ceylanogretmen",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-10-23",
+  // node:crypto (HMAC, timingSafeEqual, randomInt) ve Buffer için
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    // Site dosyaları bu klasörün kendisidir; yayına girmeyecekler .assetsignore'da (worker/, kaynak/, araclar/, netlify/ …)
+    "directory": ".",
+    "binding": "ASSETS",
+    // Worker yalnız /api/* için çalışır; sayfalar, oyunlar ve görseller doğrudan sunulur (ücretsiz, sınırsız)
+    "run_worker_first": ["/api/*"],
+    // /oyun/x/ → oyun/x/index.html, /yonetim → /yonetim/ (Netlify'daki davranışın karşılığı)
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  // Netlify Blobs "site-ayarlari" deposunun karşılığı. Anahtarlar: "ayarlar" (oyun görünürlüğü, duyurular), "giris-durum" (giriş kodu)
+  "kv_namespaces": [{ "binding": "AYARLAR", "id": "17c1e67987cb4922ae575e64fb759518" }],
+  // Gizli değerler depoya YAZILMAZ; Cloudflare › Workers & Pages › ceylanogretmen › Settings › Variables and Secrets:
+  // RESEND_API_KEY, MAIL_FROM, ADMIN_EMAIL, OTURUM_SIRRI (yerel deneme için .dev.vars, depoya girmez)
+  // Alan adları (www.ceylanogretmen.com ve ceylanogretmen.com) DNS geçişinde Custom Domain olarak bağlanacak; o zamana kadar
+  // DNS Netlify'ı gösterir. Kök alan adı → www yönlendirmesi bölgenin Redirect Rule'udur (README).
+  // Deneme adresi: https://ceylanogretmen.mahmuttari.workers.dev
+  "workers_dev": true,
+  "preview_urls": false,
+  // Worker günlükleri (Resend hataları vb.): Cloudflare › Workers & Pages › ceylanogretmen › Logs
+  "observability": { "enabled": true }
+}

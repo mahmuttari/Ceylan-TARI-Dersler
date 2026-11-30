@@ -1,6 +1,6 @@
 # Ceylan-TARI-Dersler
 
-1/C Sınıf Öğretmeni Ceylan Tarı'nın sınıf etkinlikleri.
+Sınıf Öğretmeni Ceylan Tarı'nın sınıf etkinlikleri.
 
 ## Dersler
 
@@ -9,6 +9,8 @@
 | 🔎 A Harfi Bulma Oyunu | A / a harfini bulma | [dersler/a-harfi-bulma-oyunu.html](dersler/a-harfi-bulma-oyunu.html) |
 | 🐠 N Harfi Akvaryumu | N / n harfini tanıma, büyük–küçük harf ayrımı | [n-harfi-akvaryum/index.html](n-harfi-akvaryum/index.html) |
 | 🎩 Sihirbazın Şapkası | Öğrenilen harflerle hece okuma, 1 ve 2 sayıları | [hece-sihirbaz/index.html](hece-sihirbaz/index.html) |
+| 🏹 Sayıyı Vur! Balon Avı | 1'den 20'ye kadar sayıları tanıma | [dersler/1i-vur-balon-avi.html](dersler/1i-vur-balon-avi.html) |
+| 🤠 Anetil-Okurım (hece balonları) | ANETİL / OKURIM harfleriyle hece okuma, cümle tamamlama | [hece-balon/index.html](hece-balon/index.html) |
 
 Her ders tek bir HTML dosyasıdır; yazı tipi ve sesler dosyanın içine gömülüdür, internet olmadan da çalışır.
 Ana sayfa (`index.html`) tüm dersleri listeler.
@@ -45,6 +47,34 @@ düğmesine (ya da şapkaya) dokunur, yıldız kazanılır ve yeni kart çıkar.
 - Hece sayısı 10 / 20 / 30 seçilebilir; hedefe ulaşınca konfeti ve alkış.
 - Heceler A Harfi oyunundaki gömülü "OkulHarf" yazı tipiyle (dik temel harfler,
   tek katlı "a") gösterilir.
+
+### Sayıyı Vur! Balon Avı (1–20)
+
+Leylekler içinde sayı yazan balonlar taşır; öğrenci oku geri çekip bırakarak üst
+şeritte yazan sayıyı taşıyan balonu vurur. Oyunun aslı "1'i Vur! Balon Avı"dır
+(`ceylan-tari/DERSLER-CeylanTARI` deposu); bu sürümde hedef sayı 1'den 20'ye ilerler.
+
+- Oyun başında "1'den 20'ye kadar sayıları vur!" kartı çıkar ve bu cümle
+  seslendirilir (ElevenLabs, "Deniz - Warm Turkish Storyteller" sesi, `eleven_v4_turbo`;
+  kayıt dosyanın içine gömülüdür). Başlangıç sayısı değiştirilirse kart "5'ten 20'ye…" der, ses çalmaz.
+- Hedef sayılar sırayla gelir (1, 2, 3 … 20) ve üst şeritte gösterilir; balonlardaki sayılar
+  karışıktır. Hedef vurulunca uyarı çıkmadan sıradaki sayıya geçilir.
+- Leylek gövdesi ve ayrı kanat görseli, balon, ok ve güneşli arka plan ChatGPT hesabıyla
+  Codex'in görsel üretimiyle çizildi; kanat omuz noktasından sürekli hareketle (açı + dikey ölçek,
+  sinüs) çırpar, kare kare değildir. Görseller WebP olarak dosyaya gömülüdür. Balonlar tek bir gri görselden
+  sekiz renge boyanır, sayılar kodla yazılır. Codex yay görselini üretmeyi reddettiği için
+  yay kod çizimi olarak kaldı. Görsel yüklenemezse eski kod çizimleri kullanılır.
+- Sayı değişince uçan balonların sayıları yeni hedefe göre yenilenir. Diğer balonlar
+  0–20 arasındadır ve çoğu hedef sayıya yakındır.
+- Yanlış balon vurulunca korna sesi gelir ve ❌ sayacı artar; sıra değişmez.
+- 20 de vurulunca "Tebrikler" ekranı gelir. Giriş ekranındaki
+  "Başlangıç sayısı" ile oyun istenen sayıdan başlatılabilir.
+
+### Anetil-Okurım (hece balonları)
+
+Gökyüzünden hece yazılı balonlar iner; ekranın önünde sırtı dönük bir kovboy çocuk, dokunulan yere ok
+atar. Üstteki cümlede bir kelime eksiktir; çocuk o kelimenin hecelerini sırayla vurarak cümleyi tamamlar.
+Kaynaklar, araçlar ve ayrıntı: [hece-balon/README.md](hece-balon/README.md).
 
 ## Yayın
 

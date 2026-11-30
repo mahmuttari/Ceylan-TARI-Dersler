@@ -1,0 +1,15 @@
+# Workers Static Assets'e YÜKLENMEYECEK dosyalar (site dışı: kaynak kod, araçlar, büyük kaynak görseller, ayar dosyaları)
+.assetsignore
+.gitignore
+.dev.vars*
+.wrangler
+node_modules
+worker
+netlify
+netlify.toml
+kaynak
+araclar
+package.json
+package-lock.json
+wrangler.jsonc
+README.md

@@ -1,0 +1,474 @@
+{
+ "bolumler": [
+  {
+   "id": "anetil",
+   "ad": "ANETİL",
+   "harfler": "anetil",
+   "ogeler": [
+    {
+     "id": "b1_01",
+     "cumle": "Ali, tel al.",
+     "eksik": "tel",
+     "heceler": [
+      "tel"
+     ],
+     "celdirici": [
+      "ten",
+      "tal",
+      "til",
+      "el",
+      "let",
+      "te"
+     ],
+     "zorluk": 1
+    },
+    {
+     "id": "b1_02",
+     "cumle": "Ela, lale al.",
+     "eksik": "lale",
+     "heceler": [
+      "la",
+      "le"
+     ],
+     "celdirici": [
+      "al",
+      "el",
+      "li",
+      "na",
+      "ne",
+      "ta"
+     ],
+     "zorluk": 1
+    },
+    {
+     "id": "b1_03",
+     "cumle": "Nil, nane al.",
+     "eksik": "nane",
+     "heceler": [
+      "na",
+      "ne"
+     ],
+     "celdirici": [
+      "an",
+      "en",
+      "ni",
+      "la",
+      "le",
+      "ta"
+     ],
+     "zorluk": 1
+    },
+    {
+     "id": "b1_04",
+     "cumle": "Ela, lila lale al.",
+     "eksik": "lila",
+     "heceler": [
+      "li",
+      "la"
+     ],
+     "celdirici": [
+      "il",
+      "al",
+      "le",
+      "ni",
+      "na",
+      "ti"
+     ],
+     "zorluk": 1
+    },
+    {
+     "id": "b1_05",
+     "cumle": "Nine, elli lale al.",
+     "eksik": "elli",
+     "heceler": [
+      "el",
+      "li"
+     ],
+     "celdirici": [
+      "le",
+      "il",
+      "al",
+      "la",
+      "en",
+      "ti"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b1_06",
+     "cumle": "Ali, anten al.",
+     "eksik": "anten",
+     "heceler": [
+      "an",
+      "ten"
+     ],
+     "celdirici": [
+      "na",
+      "en",
+      "tan",
+      "net",
+      "tel",
+      "at"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b1_07",
+     "cumle": "Ela, tane tane anlat.",
+     "eksik": "anlat",
+     "heceler": [
+      "an",
+      "lat"
+     ],
+     "celdirici": [
+      "na",
+      "al",
+      "tal",
+      "let",
+      "at",
+      "la"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b1_08",
+     "cumle": "Talat ile Ali atlet.",
+     "eksik": "atlet",
+     "heceler": [
+      "at",
+      "let"
+     ],
+     "celdirici": [
+      "ta",
+      "et",
+      "tel",
+      "lat",
+      "al",
+      "le"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b1_09",
+     "cumle": "Talat, alet al.",
+     "eksik": "alet",
+     "heceler": [
+      "a",
+      "let"
+     ],
+     "celdirici": [
+      "e",
+      "at",
+      "tel",
+      "lat",
+      "le",
+      "al"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b1_10",
+     "cumle": "Ela, tatili anlat.",
+     "eksik": "tatili",
+     "heceler": [
+      "ta",
+      "ti",
+      "li"
+     ],
+     "celdirici": [
+      "at",
+      "te",
+      "it",
+      "il",
+      "la",
+      "ni"
+     ],
+     "zorluk": 3
+    },
+    {
+     "id": "b1_11",
+     "cumle": "Ali, naneli eti tat.",
+     "eksik": "naneli",
+     "heceler": [
+      "na",
+      "ne",
+      "li"
+     ],
+     "celdirici": [
+      "an",
+      "en",
+      "ni",
+      "la",
+      "le",
+      "il"
+     ],
+     "zorluk": 3
+    },
+    {
+     "id": "b1_12",
+     "cumle": "Nil, eline lale al.",
+     "eksik": "eline",
+     "heceler": [
+      "e",
+      "li",
+      "ne"
+     ],
+     "celdirici": [
+      "a",
+      "i",
+      "le",
+      "il",
+      "ni",
+      "en"
+     ],
+     "zorluk": 3
+    }
+   ]
+  },
+  {
+   "id": "okurim",
+   "ad": "OKURIM",
+   "harfler": "anetilokurım",
+   "ogeler": [
+    {
+     "id": "b2_01",
+     "cumle": "Emel, kek al.",
+     "eksik": "kek",
+     "heceler": [
+      "kek"
+     ],
+     "celdirici": [
+      "kel",
+      "kak",
+      "ek",
+      "ke",
+      "tek",
+      "kok"
+     ],
+     "zorluk": 1
+    },
+    {
+     "id": "b2_02",
+     "cumle": "Kerem, tane tane oku.",
+     "eksik": "oku",
+     "heceler": [
+      "o",
+      "ku"
+     ],
+     "celdirici": [
+      "u",
+      "ko",
+      "uk",
+      "ok",
+      "ka",
+      "tu"
+     ],
+     "zorluk": 1
+    },
+    {
+     "id": "b2_03",
+     "cumle": "Murat kule kurar.",
+     "eksik": "kule",
+     "heceler": [
+      "ku",
+      "le"
+     ],
+     "celdirici": [
+      "uk",
+      "ko",
+      "el",
+      "la",
+      "ke",
+      "lu"
+     ],
+     "zorluk": 1
+    },
+    {
+     "id": "b2_04",
+     "cumle": "Anne, elma al.",
+     "eksik": "elma",
+     "heceler": [
+      "el",
+      "ma"
+     ],
+     "celdirici": [
+      "le",
+      "al",
+      "am",
+      "me",
+      "na",
+      "em"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b2_05",
+     "cumle": "Umut, kalem tut.",
+     "eksik": "kalem",
+     "heceler": [
+      "ka",
+      "lem"
+     ],
+     "celdirici": [
+      "ak",
+      "ke",
+      "lam",
+      "mel",
+      "le",
+      "kal"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b2_06",
+     "cumle": "Okan, okul tatil!",
+     "eksik": "okul",
+     "heceler": [
+      "o",
+      "kul"
+     ],
+     "celdirici": [
+      "u",
+      "ko",
+      "kol",
+      "luk",
+      "kal",
+      "ok"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b2_07",
+     "cumle": "Onur, erken kalk.",
+     "eksik": "erken",
+     "heceler": [
+      "er",
+      "ken"
+     ],
+     "celdirici": [
+      "re",
+      "ar",
+      "kan",
+      "nek",
+      "en",
+      "ker"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b2_08",
+     "cumle": "Nur ile Mert mutlu.",
+     "eksik": "mutlu",
+     "heceler": [
+      "mut",
+      "lu"
+     ],
+     "celdirici": [
+      "mat",
+      "tum",
+      "ul",
+      "lı",
+      "mu",
+      "nut"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b2_09",
+     "cumle": "Ela, tırtıl minik.",
+     "eksik": "tırtıl",
+     "heceler": [
+      "tır",
+      "tıl"
+     ],
+     "celdirici": [
+      "tir",
+      "til",
+      "tar",
+      "tal",
+      "rıt",
+      "tur"
+     ],
+     "zorluk": 2
+    },
+    {
+     "id": "b2_10",
+     "cumle": "Kemal, makarna al.",
+     "eksik": "makarna",
+     "heceler": [
+      "ma",
+      "kar",
+      "na"
+     ],
+     "celdirici": [
+      "am",
+      "me",
+      "kal",
+      "rak",
+      "an",
+      "ne"
+     ],
+     "zorluk": 3
+    },
+    {
+     "id": "b2_11",
+     "cumle": "Irmak limonlu kek tattı.",
+     "eksik": "limonlu",
+     "heceler": [
+      "li",
+      "mon",
+      "lu"
+     ],
+     "celdirici": [
+      "il",
+      "lı",
+      "man",
+      "nom",
+      "ul",
+      "mo"
+     ],
+     "zorluk": 3
+    },
+    {
+     "id": "b2_12",
+     "cumle": "Meral, kalemini unutma.",
+     "eksik": "unutma",
+     "heceler": [
+      "u",
+      "nut",
+      "ma"
+     ],
+     "celdirici": [
+      "o",
+      "un",
+      "mut",
+      "tun",
+      "am",
+      "mu"
+     ],
+     "zorluk": 3
+    }
+   ]
+  }
+ ],
+ "yonergeler": {
+  "baslangic": "Balonlardaki heceleri sırayla vur, cümleyi tamamla!",
+  "bolum1": "Birinci bölüm: A, N, E, T, İ, L.",
+  "bolum2": "İkinci bölüm: O, K, U, R, I, M.",
+  "dogru": [
+   "Aferin!",
+   "Harika!",
+   "Çok güzel!",
+   "Tam isabet!"
+  ],
+  "yanlis": [
+   "Bir daha dene.",
+   "Olsun, yeniden bak."
+  ],
+  "kelime_tamam": [
+   "Kelime tamam!",
+   "İşte oldu!"
+  ],
+  "bitis": "Tebrikler! Bütün cümleleri tamamladın."
+ }
+}

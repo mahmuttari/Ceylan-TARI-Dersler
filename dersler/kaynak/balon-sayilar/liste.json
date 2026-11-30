@@ -1,0 +1,102 @@
+{
+ "n1": {
+  "metin": "Bir!",
+  "duyulan": "Bir.",
+  "gecti": true
+ },
+ "n2": {
+  "metin": "İki!",
+  "duyulan": "İki.",
+  "gecti": true
+ },
+ "n3": {
+  "metin": "Üç!",
+  "duyulan": "Üç.",
+  "gecti": true
+ },
+ "n4": {
+  "metin": "Dört!",
+  "duyulan": "Dört.",
+  "gecti": true
+ },
+ "n5": {
+  "metin": "Beş!",
+  "duyulan": "Beş.",
+  "gecti": true
+ },
+ "n6": {
+  "metin": "Altı!",
+  "duyulan": "Altı.",
+  "gecti": true
+ },
+ "n7": {
+  "metin": "Yedi!",
+  "duyulan": "Yedi.",
+  "gecti": true
+ },
+ "n8": {
+  "metin": "Sekiz!",
+  "duyulan": "Sekiz.",
+  "gecti": true
+ },
+ "n9": {
+  "metin": "Dokuz!",
+  "duyulan": "Dokuz.",
+  "gecti": true
+ },
+ "n10": {
+  "metin": "On!",
+  "duyulan": "10.",
+  "gecti": true
+ },
+ "n11": {
+  "metin": "On bir!",
+  "duyulan": "11.",
+  "gecti": true
+ },
+ "n12": {
+  "metin": "On iki!",
+  "duyulan": "On iki.",
+  "gecti": true
+ },
+ "n13": {
+  "metin": "On üç!",
+  "duyulan": "13.",
+  "gecti": true
+ },
+ "n14": {
+  "metin": "On dört!",
+  "duyulan": "14.",
+  "gecti": true
+ },
+ "n15": {
+  "metin": "On beş!",
+  "duyulan": "15.",
+  "gecti": true
+ },
+ "n16": {
+  "metin": "On altı!",
+  "duyulan": "On altı.",
+  "gecti": true
+ },
+ "n17": {
+  "metin": "On yedi!",
+  "duyulan": "17.",
+  "gecti": true
+ },
+ "n18": {
+  "metin": "On sekiz!",
+  "duyulan": "On sekiz.",
+  "gecti": true
+ },
+ "n19": {
+  "metin": "On dokuz!",
+  "duyulan": "On dokuz.",
+  "gecti": true
+ },
+ "n20": {
+  "metin": "Yirmi!",
+  "duyulan": "Yirmi.",
+  "gecti": true
+ }
+}

@@ -1,0 +1,428 @@
+{
+ "k_b1_01": {
+  "hedef": "tel",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "tel",
+  "gecti": true
+ },
+ "k_b1_02": {
+  "hedef": "lale",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Lale",
+  "gecti": true
+ },
+ "k_b1_03": {
+  "hedef": "nane",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "nane",
+  "gecti": true
+ },
+ "k_b1_05": {
+  "hedef": "elli",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "elli",
+  "gecti": true
+ },
+ "k_b1_06": {
+  "hedef": "anten",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "anten",
+  "gecti": true
+ },
+ "k_b1_08": {
+  "hedef": "atlet",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "atlet",
+  "gecti": true
+ },
+ "k_b1_09": {
+  "hedef": "alet",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "alet",
+  "gecti": true
+ },
+ "k_b1_10": {
+  "hedef": "tatili",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Tatili",
+  "gecti": true
+ },
+ "k_b2_01": {
+  "hedef": "kek",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "kek",
+  "gecti": true
+ },
+ "k_b2_02": {
+  "hedef": "oku",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Oku",
+  "gecti": true
+ },
+ "k_b2_03": {
+  "hedef": "kule",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Kule",
+  "gecti": true
+ },
+ "k_b2_04": {
+  "hedef": "elma",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Elma,",
+  "gecti": true
+ },
+ "k_b2_05": {
+  "hedef": "kalem",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "kalem",
+  "gecti": true
+ },
+ "k_b2_06": {
+  "hedef": "okul",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "okul",
+  "gecti": true
+ },
+ "k_b2_07": {
+  "hedef": "erken",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "erken",
+  "gecti": true
+ },
+ "k_b2_08": {
+  "hedef": "mutlu",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "mutlu",
+  "gecti": true
+ },
+ "k_b2_09": {
+  "hedef": "tırtıl",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Tırtıl",
+  "gecti": true
+ },
+ "k_b2_10": {
+  "hedef": "makarna",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "makarna",
+  "gecti": true
+ },
+ "k_b2_12": {
+  "hedef": "unutma",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Unutma!",
+  "gecti": true
+ },
+ "y_dogru_1": {
+  "hedef": "Aferin sana, aferin!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Aferin sana, aferin!",
+  "gecti": true
+ },
+ "y_dogru_2": {
+  "hedef": "Sen bir harikasın!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Sen bir harikasın!",
+  "gecti": true
+ },
+ "y_dogru_3": {
+  "hedef": "Bravo!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Bravo!",
+  "gecti": true
+ },
+ "y_dogru_4": {
+  "hedef": "Yapabileceğini biliyordun!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Yapabileceğini biliyordun!",
+  "gecti": true
+ },
+ "y_yanlis_1": {
+  "hedef": "Hadi bir daha dene!",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Hadi bir daha dene!",
+  "gecti": true
+ },
+ "y_yanlis_2": {
+  "hedef": "Bir daha dene, yapabilirsin!",
+  "kaynak": "huhu-yolu (ElevenLabs, Deniz)",
+  "okunan": "Bir daha dene, yapabilirsin!",
+  "gecti": true
+ },
+ "c_b1_01": {
+  "hedef": "Ali, tel al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ali, tel al.",
+  "duyulan": "Ali, tel al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_02": {
+  "hedef": "Ela, lale al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ela, lale al.",
+  "duyulan": "Ela, lale al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_03": {
+  "hedef": "Nil, nane al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Nil, nane al.",
+  "duyulan": "Nil, nane al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_04": {
+  "hedef": "Ela, lila lale al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ela, lila lale al.",
+  "duyulan": "Ela Lila Lale al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_04": {
+  "hedef": "lila",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "lila",
+  "duyulan": "Lila.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_05": {
+  "hedef": "Nine, elli lale al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Nine, elli lale al.",
+  "duyulan": "Nine, 50 lale al.",
+  "benzerlik": 0.81,
+  "gecti": true
+ },
+ "c_b1_06": {
+  "hedef": "Ali, anten al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ali, anten al.",
+  "duyulan": "Ali, anten al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_07": {
+  "hedef": "Ela, tane tane anlat.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ela, tane tane anlat.",
+  "duyulan": "Ela, tane tane anlat.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_07": {
+  "hedef": "anlat",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "anlat",
+  "duyulan": "Anlat.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_08": {
+  "hedef": "Talat ile Ali atlet.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Talat ile Ali atlet.",
+  "duyulan": "Talat ile Ali atlet.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_09": {
+  "hedef": "Talat, alet al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Talat, alet al.",
+  "duyulan": "Talat, alet al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_10": {
+  "hedef": "Ela, tatili anlat.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ela, tatili anlat.",
+  "duyulan": "Ela, tatili anlat.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_11": {
+  "hedef": "Ali, naneli eti tat.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ali, naneli eti tat.",
+  "duyulan": "Ali, naneli eti tat.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_11": {
+  "hedef": "naneli",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "naneli",
+  "duyulan": "Naneli.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b1_12": {
+  "hedef": "Nil, eline lale al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Nil, eline lale al.",
+  "duyulan": "Nil, eline lale al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b1_12": {
+  "hedef": "eline",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "eline",
+  "duyulan": "Eline.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_01": {
+  "hedef": "Emel, kek al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Emel, kek al.",
+  "duyulan": "Emel, kek al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_02": {
+  "hedef": "Kerem, tane tane oku.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Kerem, tane tane oku.",
+  "duyulan": "Kerem, tane tane oku.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_03": {
+  "hedef": "Murat kule kurar.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Murat kule kurar.",
+  "duyulan": "Murat kule kurar.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_04": {
+  "hedef": "Anne, elma al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Anne, elma al.",
+  "duyulan": "Anne, elma al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_05": {
+  "hedef": "Umut, kalem tut.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Umut, kalem tut.",
+  "duyulan": "Umut, kalem tut.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_06": {
+  "hedef": "Okan, okul tatil!",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Okan, okul tatil!",
+  "duyulan": "Okan, okul tatil.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_07": {
+  "hedef": "Onur, erken kalk.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Onur, erken kalk.",
+  "duyulan": "Onur, erken kalk.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_08": {
+  "hedef": "Nur ile Mert mutlu.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Nur ile Mert mutlu.",
+  "duyulan": "Nur ile Mert mutlu.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_09": {
+  "hedef": "Ela, tırtıl minik.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Ela, tırtıl minik.",
+  "duyulan": "Ela, tırtıl, minik.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_10": {
+  "hedef": "Kemal, makarna al.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Kemal, makarna al.",
+  "duyulan": "Kemal, makarna al.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_11": {
+  "hedef": "Irmak limonlu kek tattı.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Irmak limonlu kek tattı.",
+  "duyulan": "Irmak limonlu kek tattı.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "k_b2_11": {
+  "hedef": "limonlu",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "limonlu",
+  "duyulan": "Limonlu.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "c_b2_12": {
+  "hedef": "Meral, kalemini unutma.",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Meral, kalemini unutma.",
+  "duyulan": "Meral, kalemini unutma.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_baslangic": {
+  "hedef": "Balonlardaki heceleri sırayla vur, cümleyi tamamla!",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Balonlardaki heceleri sırayla vur, cümleyi tamamla!",
+  "duyulan": "Balonlardaki heceleri sırayla vur, cümleyi tamamla.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_anetil": {
+  "hedef": "Birinci bölüm: Anetil harfleri!",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Birinci bölüm: Anetil harfleri!",
+  "duyulan": "Birinci bölüm. Anetil harfleri.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_okurim": {
+  "hedef": "İkinci bölüm: Okurım harfleri!",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "İkinci bölüm: Okurım harfleri!",
+  "duyulan": "İkinci bölüm. Okurum harfleri.",
+  "benzerlik": 0.96,
+  "gecti": true
+ },
+ "y_karisik": {
+  "hedef": "Karışık bölüm: iki grup birlikte!",
+  "kaynak": "ElevenLabs (Deniz)",
+  "okunan": "Karışık bölüm: iki grup birlikte!",
+  "duyulan": "Karışık bölüm. İki grup birlikte.",
+  "benzerlik": 1.0,
+  "gecti": true
+ },
+ "y_tebrikler": {
+  "hedef": "Tebrikler!",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Tebrikler!",
+  "gecti": true
+ },
+ "y_caliskan": {
+  "hedef": "Sen çok çalışkan bir öğrencisin.",
+  "kaynak": "Ceylan Öğretmen'in kaydı",
+  "okunan": "Sen çok çalışkan bir öğrencisin.",
+  "gecti": true
+ }
+}

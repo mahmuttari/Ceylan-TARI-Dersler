@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e0f2fe">
+<title>Ceylan Öğretmen | 1. Sınıf Eğitici Oyunlar – Okuma-Yazma, Hece, Sayılar</title>
+<meta name="description" content="Ceylan Öğretmen'in dijital sınıfı: 1. sınıf öğrencileri için ücretsiz eğitici oyunlar. ANETİL ve OKURIM harfleriyle okuma-yazma, hece okuma ve 1-20 sayılar.">
+<link rel="canonical" href="https://www.ceylanogretmen.com/">
+<link rel="icon" href="/simge/ogretmen.ico" sizes="any">
+<link rel="icon" href="/simge/ogretmen-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/simge/ogretmen-180.png">
+<link rel="manifest" href="/site.webmanifest?v=2">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Ceylan Öğretmen">
+<meta property="og:title" content="Ceylan Öğretmen – 1. Sınıf Eğitici Oyunlar">
+<meta property="og:description" content="Ceylan Öğretmen'in dijital sınıfı: 1. sınıf öğrencileri için ücretsiz eğitici oyunlar. ANETİL ve OKURIM harfleriyle okuma-yazma, hece okuma ve 1-20 sayılar.">
+<meta property="og:url" content="https://www.ceylanogretmen.com/">
+<meta property="og:image" content="https://www.ceylanogretmen.com/gorsel/og-site.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--__GOOGLE_DOGRULAMA__-->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Ceylan Öğretmen", "alternateName": "ceylanogretmen.com", "url": "https://www.ceylanogretmen.com/", "inLanguage": "tr", "description": "Ceylan Öğretmen'in dijital sınıfı: 1. sınıf öğrencileri için ücretsiz eğitici oyunlar. ANETİL ve OKURIM harfleriyle okuma-yazma, hece okuma ve 1-20 sayılar."}, {"@context": "https://schema.org", "@type": "ItemList", "name": "1. Sınıf Eğitici Oyunlar", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.ceylanogretmen.com/oyun/anetil-kelime-cumle/", "name": "ANETİL Kelime ve Cümle Oyunu"}, {"@type": "ListItem", "position": 2, "url": "https://www.ceylanogretmen.com/oyun/a-harfi-avi/", "name": "A Harfi Avı"}, {"@type": "ListItem", "position": 3, "url": "https://www.ceylanogretmen.com/oyun/n-harfi-akvaryumu/", "name": "N Harfi Akvaryumu"}, {"@type": "ListItem", "position": 4, "url": "https://www.ceylanogretmen.com/oyun/sihirbazin-sapkasi/", "name": "Sihirbazın Şapkası – Hece Okuma"}, {"@type": "ListItem", "position": 5, "url": "https://www.ceylanogretmen.com/oyun/sayiyi-vur-balon-avi/", "name": "Sayıyı Vur! Balon Avı (1–20)"}, {"@type": "ListItem", "position": 6, "url": "https://www.ceylanogretmen.com/oyun/hece-balonlari/", "name": "Anetil-Okurım"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --ink:#1e293b;
+    --muted:#64748b;
+    --line:#e0e7ff;
+    --brand:#4f46e5;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:'Nunito','Quicksand','Segoe UI',Arial,sans-serif;
+    color:var(--ink);
+    background:linear-gradient(135deg,#e0f2fe 0%,#eef2ff 50%,#fef3c7 100%) fixed;
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;
+  }
+  body.playing{overflow:hidden}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* ---------- Üst menü ---------- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:2px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,.06);
+    padding-top:env(safe-area-inset-top,0px)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+  .logo{flex:0 0 auto;width:44px;height:44px;border-radius:16px;padding:2px;
+    background:linear-gradient(135deg,#f43f5e,#f59e0b,#4f46e5);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .logo span{display:flex;width:100%;height:100%;align-items:center;justify-content:center;background:#fff;border-radius:14px;font-size:24px;overflow:hidden}
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand-name{font-weight:900;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+  .brand-name b{color:var(--brand)}
+  .badge{display:inline-block;font-size:11px;font-weight:900;background:#d1fae5;color:#065f46;border:1px solid #a7f3d0;
+    padding:1px 8px;border-radius:999px;margin-left:4px;vertical-align:2px}
+  .brand-sub{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-btns{display:flex;gap:8px;flex:0 0 auto}
+  .pill-btn{border:1px solid #fcd34d;background:#fef3c7;color:#78350f;font-weight:800;font-size:13px;
+    padding:8px 12px;border-radius:12px;display:inline-flex;gap:6px;align-items:center;transition:transform .12s,background-color .2s}
+  .pill-btn:hover{background:#fde68a}
+  .pill-btn.gray{background:#f1f5f9;border-color:#e2e8f0;color:#334155}
+  .pill-btn.gray:hover{background:#e2e8f0}
+  .pill-btn:active{transform:translateY(2px)}
+
+  /* ---------- Ana sayfa ---------- */
+  main{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:24px 16px 32px}
+  .hero{display:flex;align-items:flex-end;justify-content:center;gap:22px;text-align:center;margin:6px auto 26px;max-width:860px}
+  .hero-yazi{flex:0 1 640px;padding-bottom:10px}
+  .hero-ogretmen{flex:0 0 auto;width:auto;height:190px;filter:drop-shadow(0 10px 16px rgba(30,41,59,.18));animation:selam 2.6s ease-in-out .4s 2;transform-origin:50% 100%}
+  @keyframes selam{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-1.5deg)}}
+  @media (max-width:640px){.hero{flex-direction:column;align-items:center;gap:6px}.hero-ogretmen{height:140px}.hero-yazi{flex:0 0 auto;padding-bottom:0}}
+  @media (prefers-reduced-motion:reduce){.hero-ogretmen{animation:none}}
+  .hero-chip{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;align-items:center;background:#eef2ff;color:#3730a3;
+    border:1px solid #c7d2fe;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  .hero h1{font-size:clamp(28px,5vw,44px);font-weight:900;margin:0 0 8px;letter-spacing:-.02em;line-height:1.1}
+  .hero p{margin:0;font-size:clamp(16px,2.2vw,19px);font-weight:700;color:#475569}
+
+  /* ---------- Duyurular (öğretmen panelinden) ---------- */
+  .duyurular{max-width:760px;margin:0 auto 22px;display:flex;flex-direction:column;gap:10px}
+  .duyurular[hidden]{display:none}
+  .duyuru{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid #fde68a;border-radius:20px;
+    padding:12px 16px;box-shadow:0 8px 20px -12px rgba(30,41,59,.3);animation:duyuruGir .4s ease both}
+  .duyuru .emo{font-size:28px;line-height:1.1}
+  .duyuru .metin{flex:1;font-weight:800;font-size:clamp(15px,2vw,17px);white-space:pre-wrap;word-wrap:break-word}
+  .duyuru .tarih{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--muted)}
+  @keyframes duyuruGir{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .oyun-yok{text-align:center;font-weight:800;color:var(--muted);font-size:17px;padding:20px}
+  .oyun-yok[hidden]{display:none}
+  .card.gizli{display:none}
+  .ogretmen-link{color:var(--muted);text-decoration:none;opacity:.75}
+  .ogretmen-link:hover{text-decoration:underline;opacity:1}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .card{--c:#4f46e5;--dark:#3730a3;--soft:#eef2ff;--bg:#eef2ff;
+    display:flex;flex-direction:column;background:#fff;border:4px solid #fff;border-radius:26px;
+    box-shadow:0 10px 25px -8px rgba(30,41,59,.2);overflow:hidden;text-decoration:none;
+    transition:transform .15s ease,box-shadow .15s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 32px -10px rgba(30,41,59,.28)}
+  .card:active{transform:translateY(1px)}
+  .card:focus-visible{outline:4px solid #6366f1;outline-offset:3px}
+  .card-top{position:relative;height:124px;display:flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--bg);border-radius:20px 20px 0 0;overflow:hidden}
+  .glyph{font-size:58px;font-weight:900;line-height:1;color:var(--dark);text-shadow:2px 3px 0 #fff,0 0 14px #fff,0 0 22px rgba(255,255,255,.9)}
+  /* kart üst görselleri (ChatGPT ile üretildi; kaynak/kartlar/): karakterler sağda-solda, ortada büyük harfler */
+  .card-top{background-size:cover;background-repeat:no-repeat}
+  .c-anetil .card-top{background-image:url(/gorsel/kart-anetil.webp),var(--bg);background-position:50% 42%}
+  .c-anetil .tiles{background:rgba(255,255,255,.78);padding:8px 10px;border-radius:18px;box-shadow:0 4px 14px rgba(30,41,59,.12)}
+  .c-a .card-top{background-image:url(/gorsel/kart-a-harfi.webp),var(--bg);background-position:50% 50%}
+  .c-n .card-top{background-image:url(/gorsel/kart-n-harfi.webp),var(--bg);background-position:50% 55%}
+  .c-hece .card-top{background-image:url(/gorsel/kart-hece.webp),var(--bg);background-position:50% 62%}
+  .c-balon .card-top{background-image:url(/gorsel/kart-balon.webp),var(--bg);background-position:50% 62%}
+  .c-kovboy .card-top{background-image:url(/gorsel/kart-hece-balon.webp),var(--bg);background-position:50% 72%}
+  .emo{font-size:46px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.12))}
+  .card:hover .emo{animation:wiggle .6s ease-in-out}
+  @keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg) scale(1.08)}60%{transform:rotate(8deg) scale(1.08)}}
+  .tiles{display:flex;gap:5px}
+  .tiles span{width:34px;height:40px;border-radius:11px;color:#fff;font-weight:900;font-size:22px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .tag{align-self:flex-start;font-size:11px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--dark);background:var(--soft);padding:3px 9px;border-radius:999px}
+  .card h2{margin:2px 0 0;font-size:21px;font-weight:900;line-height:1.15}
+  .card p{margin:0;font-size:14.5px;font-weight:700;color:var(--muted);flex:1}
+  .play{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:17px;
+    color:#fff;background:var(--c);border-radius:16px;padding:11px;box-shadow:0 4px 0 var(--dark)}
+  .card:active .play{box-shadow:0 1px 0 var(--dark);transform:translateY(3px)}
+
+  .c-anetil{--c:#4f46e5;--dark:#3730a3;--soft:#eef2ff;--bg:linear-gradient(135deg,#e0e7ff,#fef3c7)}
+  .c-a{--c:#db2777;--dark:#9d174d;--soft:#fce7f3;--bg:linear-gradient(135deg,#ffdff0,#eee0ff,#dff8ff)}
+  .c-n{--c:#0284c7;--dark:#075985;--soft:#e0f2fe;--bg:linear-gradient(180deg,#bae6fd,#38bdf8)}
+  .c-hece{--c:#ea580c;--dark:#9a3412;--soft:#ffedd5;--bg:repeating-linear-gradient(90deg,#fecaca 0 34px,#fff7ed 34px 68px)}
+  .c-balon{--c:#059669;--dark:#065f46;--soft:#d1fae5;--bg:linear-gradient(180deg,#bfe6ff,#e0f7ff)}
+  .c-kovboy{--c:#d97706;--dark:#92400e;--soft:#fef3c7;--bg:linear-gradient(180deg,#bae6fd,#fef9c3)}
+
+  footer{text-align:center;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));font-size:12.5px;font-weight:700;color:var(--muted)}
+
+  /* ---------- Oyun ekranı ---------- */
+  .player{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#fff}
+  .player[hidden]{display:none}
+  .player-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:6px 10px;
+    padding-top:calc(6px + env(safe-area-inset-top,0px));
+    background:#fff;border-bottom:2px solid var(--line);box-shadow:0 1px 3px rgba(15,23,42,.08);z-index:2}
+  .back{display:inline-flex;align-items:center;gap:6px;border:0;background:#4f46e5;color:#fff;font-weight:900;font-size:15px;
+    padding:8px 14px;border-radius:12px;box-shadow:0 3px 0 #3730a3;transition:transform .12s}
+  .back:active{transform:translateY(2px);box-shadow:0 1px 0 #3730a3}
+  .player-title{flex:1;min-width:0;text-align:center;font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .frame-wrap{position:relative;flex:1;min-height:0;background:#f8fafc}
+  .frame-wrap .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--muted)}
+  .frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:transparent}
+
+  /* ---------- Paylaşım penceresi ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;
+    background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .modal[hidden]{display:none}
+  .sheet{width:100%;max-width:640px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:26px;
+    box-shadow:0 25px 60px rgba(15,23,42,.35);overflow:hidden}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 18px;background:#fffbeb;border-bottom:1px solid #fde68a}
+  .sheet-head h3{margin:0;font-size:20px;font-weight:900}
+  .sheet-head p{margin:2px 0 0;font-size:13.5px;font-weight:700;color:#475569}
+  .x{flex:0 0 auto;width:40px;height:40px;border-radius:14px;border:1px solid #e2e8f0;background:#fff;font-weight:900;font-size:18px}
+  .x:hover{background:#fff1f2;color:#e11d48}
+  .sheet-body{padding:16px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+  .step{border:2px solid;border-radius:18px;padding:14px}
+  .step h4{margin:0 0 6px;font-size:15.5px;font-weight:900}
+  .step p,.step li{font-size:13.5px;font-weight:700;color:#334155;line-height:1.45}
+  .step p{margin:0 0 8px}
+  .step ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:5px}
+  .step code{background:rgba(255,255,255,.8);border:1px solid #cbd5e1;border-radius:6px;padding:0 4px;font-size:12.5px}
+  .s1{background:#ecfdf5;border-color:#a7f3d0}
+  .s2{background:#eef2ff;border-color:#c7d2fe}
+  .share-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .share-row .grow{flex:1 1 220px}
+  .copy-btn{width:100%;border:0;border-radius:14px;background:#4f46e5;color:#fff;font-weight:900;font-size:14px;padding:11px;box-shadow:0 3px 0 #3730a3}
+  .copy-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #3730a3}
+  .toast{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:900;color:#047857;background:#d1fae5;padding:3px 10px;border-radius:999px}
+  .toast[hidden]{display:none}
+  .qr{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:1px solid #c7d2fe;border-radius:16px;padding:8px}
+  .qr img{width:96px;height:96px;border-radius:8px}
+  .qr span{font-size:10.5px;font-weight:900;color:var(--muted)}
+  .sheet-foot{padding:12px 18px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:flex-end}
+  .ok{border:0;border-radius:12px;background:#f59e0b;color:#fff;font-weight:900;font-size:14px;padding:10px 22px;box-shadow:0 3px 0 #b45309}
+
+  @media (max-width:520px){
+    .brand-sub,.nav .pill-btn .lbl{display:none}
+    .brand-name{font-size:16px}
+    .brand-name .badge{display:block;width:max-content;margin:2px 0 0}
+    .player-title{font-size:14px}
+    .back span{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card,.card:hover{transition:none;transform:none}
+    .card:hover .emo{animation:none}
+  }
+  .oyun-sayfalari{max-width:1100px;margin:6px auto 0;padding:0 16px;font-size:13px;color:#64748b;text-align:center;line-height:1.9}
+  .oyun-sayfalari a{color:#4f46e5;text-decoration:none;font-weight:700;white-space:nowrap}
+  body.playing .oyun-sayfalari{display:none}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#" id="homeLink" aria-label="Ana sayfa">
+      <div class="logo"><span><img src="/gorsel/ogretmen-yuz.webp" width="40" height="40" alt=""></span></div>
+      <div style="min-width:0">
+        <div class="brand-name">ceylanogretmen<b>.com</b></div>
+        <div class="brand-sub">Ceylan Öğretmen'in Dijital Sınıfı</div>
+      </div>
+    </a>
+    <div class="nav-btns">
+      <button type="button" class="pill-btn" id="shareBtn"><span>🌐</span><span class="lbl">Yayınla &amp; Paylaş</span></button>
+      <button type="button" class="pill-btn gray" id="fsHubBtn" title="Tam Ekran" aria-label="Tam ekran">⛶</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="duyurular" id="duyurular" aria-label="Duyurular" hidden></section>
+
+  <section class="hero">
+    <img class="hero-ogretmen" src="/gorsel/ogretmen.webp" width="514" height="560" alt="Ceylan Öğretmen el sallıyor">
+    <div class="hero-yazi">
+      <div class="hero-chip"><span>🌸 Sınıf Öğretmeni Ceylan Tarı 🌸</span></div>
+      <h1>Merhaba Çocuklar!</h1>
+      <p>Bugün hangi oyunu oynamak istersin? Bir karta dokun ve oyuna başla! 🌟</p>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Oyunlar">
+    <a class="card c-anetil" href="#anetil">
+      <div class="card-top">
+        <div class="tiles" aria-hidden="true">
+          <span style="background:#f43f5e">A</span><span style="background:#f59e0b">N</span><span style="background:#10b981">E</span><span style="background:#0ea5e9">T</span><span style="background:#6366f1">İ</span><span style="background:#a855f7">L</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <span class="tag">Okuma-Yazma</span>
+        <h2>ANETİL Kelime ve Cümle</h2>
+        <p>Kelimeyi ya da cümleyi dinle, resmine bak, doğru yazılanı seç!</p>
+        <span class="play">▶ Oyna</span>
+      </div>
+    </a>
+
+    <a class="card c-a" href="#a-harfi">
+      <div class="card-top"><span class="glyph" aria-hidden="true">A a</span></div>
+      <div class="card-body">
+        <span class="tag">Harf Bulma</span>
+        <h2>A Harfi Avı</h2>
+        <p>Tahtadaki A ve a harflerini bul. Toplam 50 doğru harfe ulaş!</p>
+        <span class="play">▶ Oyna</span>
+      </div>
+    </a>
+
+    <a class="card c-n" href="#n-harfi">
+      <div class="card-top"><span class="glyph" aria-hidden="true">N n</span></div>
+      <div class="card-body">
+        <span class="tag">Harf Bulma</span>
+        <h2>N Harfi Akvaryumu</h2>
+        <p>Oltayı suya indir, üstünde N ve n yazan balıkları yakala!</p>
+        <span class="play">▶ Oyna</span>
+      </div>
+    </a>
+
+    <a class="card c-hece" href="#hece">
+      <div class="card-top"><span class="glyph" style="font-size:44px" aria-hidden="true">An Na</span></div>
+      <div class="card-body">
+        <span class="tag">Hece Okuma</span>
+        <h2>Sihirbazın Şapkası</h2>
+        <p>Sihirbazın şapkasından çıkan heceleri birlikte oku!</p>
+        <span class="play">▶ Oyna</span>
+      </div>
+    </a>
+
+    <a class="card c-balon" href="#balon">
+      <div class="card-top"><span class="glyph" aria-hidden="true">20</span></div>
+      <div class="card-body">
+        <span class="tag">Matematik</span>
+        <h2>Sayıyı Vur! Balon Avı</h2>
+        <p>Leyleklerin taşıdığı balonlardan ekranda yazan sayıyı okla vur; 1'den 20'ye hepsini bul!</p>
+        <span class="play">▶ Oyna</span>
+      </div>
+    </a>
+    <a class="card c-kovboy" href="#hece-balon">
+      <div class="card-top"><span class="glyph" aria-hidden="true">na</span></div>
+      <div class="card-body">
+        <span class="tag">Okuma-yazma</span>
+        <h2>Anetil-Okurım</h2>
+        <p>Kovboyla hece balonlarını sırayla vur, eksik kelimeyi bul, cümleyi tamamla! ANETİL ve OKURIM harfleri.</p>
+        <span class="play">▶ Oyna</span>
+      </div>
+    </a>
+  </section>
+</main>
+
+<p class="oyun-yok" id="oyunYok" hidden>Şu anda yayında oyun yok. Yakında yeni oyunlarla görüşmek üzere! 🌸</p>
+
+<nav class="oyun-sayfalari" aria-label="Oyunlar hakkında">ℹ️ Oyunlar hakkında: <a href="/oyun/anetil-kelime-cumle/">ANETİL Kelime ve Cümle Oyunu</a> • <a href="/oyun/a-harfi-avi/">A Harfi Avı</a> • <a href="/oyun/n-harfi-akvaryumu/">N Harfi Akvaryumu</a> • <a href="/oyun/sihirbazin-sapkasi/">Sihirbazın Şapkası – Hece Okuma</a> • <a href="/oyun/sayiyi-vur-balon-avi/">Sayıyı Vur! Balon Avı (1–20)</a> • <a href="/oyun/hece-balonlari/">Anetil-Okurım</a></nav>
+<footer><img src="/gorsel/ogretmen-yuz.webp" width="22" height="22" alt="" style="vertical-align:-5px;border-radius:7px"> <strong>ceylanogretmen.com</strong> • Sınıf Öğretmeni Ceylan Tarı • Eğitici Oyunlar • <a class="ogretmen-link" href="/yonetim/">⚙️ Öğretmen girişi</a></footer>
+
+<!-- ---------- Oyun ekranı ---------- -->
+<div class="player" id="player" hidden>
+  <div class="player-bar">
+    <button type="button" class="back" id="backBtn" aria-label="Oyunlara dön">🏠 <span>Oyunlar</span></button>
+    <div class="player-title" id="playerTitle"></div>
+    <button type="button" class="pill-btn gray" id="fsGameBtn" title="Tam Ekran" aria-label="Tam ekran">⛶</button>
+  </div>
+  <div class="frame-wrap" id="frameWrap"></div>
+</div>
+
+<!-- ---------- Yayınla & Paylaş ---------- -->
+<div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h3 id="shareTitle">👩‍🏫 Yayınlama &amp; Paylaşım</h3>
+        <p>Sitenizi <strong>ceylanogretmen.com</strong> adresinde yayına alın ve velilerinizle paylaşın.</p>
+      </div>
+      <button type="button" class="x" data-close aria-label="Kapat">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="step s1">
+        <h4>1️⃣ Ceylanogretmen.com Adresinde Yayına Alma</h4>
+        <p>Bütün oyunlar bu tek <code>index.html</code> dosyasının içindedir.</p>
+        <ol>
+          <li>Ücretsiz yayın için <strong>app.netlify.com/drop</strong> veya <strong>pages.cloudflare.com</strong> adresine girip bu <code>index.html</code> dosyasını sürükleyip bırakın.</li>
+          <li>Anında ücretsiz bir yayın linkiniz (ör. <code>ceylanogretmen.netlify.app</code>) açılır.</li>
+          <li>Kendi <strong>ceylanogretmen.com</strong> alan adınızı bağlamak için paneldeki <strong>"Domain Management → Add Custom Domain"</strong> kısmına <code>ceylanogretmen.com</code> yazmanız yeterlidir.</li>
+        </ol>
+      </div>
+      <div class="step s2">
+        <h4>2️⃣ Veli WhatsApp Grubu Duyuru Mesajı &amp; QR Kod</h4>
+        <div class="share-row">
+          <div class="grow">
+            <p>Velilerinize gönderebileceğiniz hazır bilgilendirme mesajını tek tıkla kopyalayabilirsiniz:</p>
+            <button type="button" class="copy-btn" id="copyMsgBtn">💬 WhatsApp Veli Mesajını Kopyala</button>
+            <span class="toast" id="copyToast" hidden>✅ Veli duyuru mesajı kopyalandı!</span>
+          </div>
+          <div class="qr">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&amp;data=https://ceylanogretmen.com" alt="ceylanogretmen.com QR kodu" loading="lazy" onerror="this.style.display='none'">
+            <span>ceylanogretmen.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sheet-foot"><button type="button" class="ok" data-close>Kapat 👍</button></div>
+  </div>
+</div>
+
+
+
+<script>
+(function () {
+  'use strict';
+
+  var HUB_TITLE = document.title;
+  var GAMES = {
+    'anetil':  { title: '🔤 ANETİL Kelime ve Cümle' },
+    'a-harfi': { title: '🔎 A Harfi Avı' },
+    'n-harfi': { title: '🐠 N Harfi Akvaryumu' },
+    'hece':    { title: '🎩 Sihirbazın Şapkası' },
+    'balon':   { title: "🎈 Sayıyı Vur! Balon Avı" },
+    'hece-balon': { title: '🤠 Anetil-Okurım' }
+  };
+
+  var player = document.getElementById('player');
+  var frameWrap = document.getElementById('frameWrap');
+  var playerTitle = document.getElementById('playerTitle');
+  var currentId = null;
+  var openedFromHub = false;
+
+
+  function openGame(id) {
+    var game = GAMES[id];
+    if (!game) { closeGame(); return; }
+    if (currentId === id) return;
+
+    frameWrap.innerHTML = '<div class="loading">Oyun yükleniyor… ⏳</div>';
+    var frame = document.createElement('iframe');
+    frame.title = game.title;
+    frame.setAttribute('allow', 'autoplay; fullscreen; clipboard-write');
+    frame.setAttribute('allowfullscreen', '');
+    frame.addEventListener('load', function () {
+      var l = frameWrap.querySelector('.loading');
+      if (l) l.remove();
+      try { frame.contentWindow.focus(); } catch (e) {}
+    });
+    frame.src = '/oyunlar/' + id + '.html';            // her oyun ayrı dosya; yalnız açılınca yüklenir
+    frameWrap.appendChild(frame);
+
+    playerTitle.textContent = game.title;
+    document.title = game.title.replace(/^\S+\s/, '') + ' | Ceylan Öğretmen';
+    player.hidden = false;
+    document.body.classList.add('playing');
+    currentId = id;
+  }
+
+  function closeGame() {
+    if (currentId === null && player.hidden) return;
+    frameWrap.innerHTML = '';
+    player.hidden = true;
+    document.body.classList.remove('playing');
+    document.title = HUB_TITLE;
+    currentId = null;
+    openedFromHub = false;
+  }
+
+  var GIZLI = {};
+  function route() {
+    var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (GAMES[id] && !GIZLI[id]) openGame(id); else closeGame();
+  }
+
+  /* ---------- Öğretmen panelindeki ayarlar: gizli oyunlar ve duyurular ---------- */
+  function ayarlariUygula(a) {
+    var gorunen = 0;
+    Object.keys(GAMES).forEach(function (id) {
+      GIZLI[id] = a.oyunlar && a.oyunlar[id] === false;
+      var kart = document.querySelector('.card[href="#' + id + '"]');
+      if (kart) kart.classList.toggle('gizli', GIZLI[id]);
+      if (!GIZLI[id]) gorunen++;
+    });
+    document.getElementById('oyunYok').hidden = gorunen > 0;
+    if (currentId && GIZLI[currentId]) goHome();
+
+    var kutu = document.getElementById('duyurular');
+    kutu.innerHTML = '';
+    (a.duyurular || []).forEach(function (d) {
+      var el = document.createElement('div');
+      el.className = 'duyuru';
+      var emo = document.createElement('span'); emo.className = 'emo'; emo.textContent = d.emoji || '📢';
+      var metin = document.createElement('div'); metin.className = 'metin'; metin.textContent = d.metin;
+      if (d.olusturma) {
+        var t = document.createElement('span'); t.className = 'tarih';
+        try { t.textContent = new Date(d.olusturma).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }); } catch (e) {}
+        metin.appendChild(t);
+      }
+      el.appendChild(emo); el.appendChild(metin); kutu.appendChild(el);
+    });
+    kutu.hidden = !kutu.children.length;
+  }
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    if (ctrl) setTimeout(function () { ctrl.abort(); }, 5000);
+    fetch('/api/ayarlar', { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (a) { if (a && a.oyunlar) ayarlariUygula(a); })
+      .catch(function () {}); // panel yoksa ya da internet yoksa tüm oyunlar görünür kalır
+  }
+
+  function goHome() {
+    if (openedFromHub) {
+      history.back();
+    } else {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+      route();
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
+    card.addEventListener('click', function () { openedFromHub = true; });
+  });
+  document.getElementById('backBtn').addEventListener('click', goHome);
+  document.getElementById('homeLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (currentId) goHome();
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  window.addEventListener('hashchange', route);
+
+  /* ---------- Tam ekran ---------- */
+  function toggleFullScreen() {
+    var d = document, el = d.documentElement;
+    try {
+      if (!(d.fullscreenElement || d.webkitFullscreenElement)) {
+        (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      } else {
+        (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+      }
+    } catch (e) {}
+  }
+  document.getElementById('fsHubBtn').addEventListener('click', toggleFullScreen);
+  document.getElementById('fsGameBtn').addEventListener('click', toggleFullScreen);
+
+  /* ---------- Yayınla & Paylaş ---------- */
+  var modal = document.getElementById('shareModal');
+  document.getElementById('shareBtn').addEventListener('click', function () { modal.hidden = false; });
+  Array.prototype.forEach.call(modal.querySelectorAll('[data-close]'), function (b) {
+    b.addEventListener('click', function () { modal.hidden = true; });
+  });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) modal.hidden = true; });
+
+  var PARENT_MESSAGE =
+    "👩‍🏫 Sevgili Velilerim ve Güzel Çocuklarım,\n\n" +
+    "Okuma-yazma ve matematik çalışmalarımızı eğlenceli hale getirmek için hazırladığımız eğitici oyunlarımız tek sitede toplandı! 🎉\n\n" +
+    "🔤 ANETİL Kelime ve Cümle Oyunu (sesli ve resimli)\n" +
+    "🔎 A Harfi Avı\n" +
+    "🐠 N Harfi Akvaryumu\n" +
+    "🎩 Sihirbazın Şapkası (Hece Okuma)\n" +
+    "🎈 Sayıyı Vur! Balon Avı (1–20)\n" +
+    "🤠 Anetil-Okurım (hece balonları)\n\n" +
+    "🌐 Giriş Adresi: https://ceylanogretmen.com\n\n" +
+    "Çocuklarımız diledikleri oyunu seçip oynayabilirler. İyi eğlenceler! 🌟\n" +
+    "- Ceylan Öğretmen";
+
+  function showToast() {
+    var t = document.getElementById('copyToast');
+    t.hidden = false;
+    setTimeout(function () { t.hidden = true; }, 2800);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.getElementById('copyMsgBtn').addEventListener('click', function () {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(PARENT_MESSAGE).then(showToast, function () { fallbackCopy(PARENT_MESSAGE); });
+    } else {
+      fallbackCopy(PARENT_MESSAGE);
+    }
+  });
+
+  route();
+})();
+</script>
+</body>
+</html>
